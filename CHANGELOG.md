@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.5.2, 2026-11-28
+
+- Added `PhoneNumber.CallerIdNameId` (`*string`, JSON `caller_id_name_id`): the outbound caller ID name registration ID (`cin_...`), or null if unassigned.
+- Added `PhoneNumberUpdateParams.CallerIdNameId`, so callers can set the caller ID name registration on a phone number update.
+- Updated the `PhoneNumber` examples in the docs for the phone number events and `PhoneNumberList` to include `caller_id_name_id`.
+
 ## v0.5.1, 2026-11-25
 
 - Added the `alphanumeric` sender type: `ConversationPhoneNumberTypeAlphanumeric`, `PhoneNumberTypeAlphanumeric`, `PhoneNumberAttachedToCampaignEventDataTypeAlphanumeric` and `PhoneNumberImportedEventDataTypeAlphanumeric`. Each type's `Valid` method now accepts `alphanumeric`.

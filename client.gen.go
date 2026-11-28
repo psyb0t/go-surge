@@ -3620,7 +3620,7 @@ type ConversationCreatedEvent struct {
 
 		// PhoneNumber A phone number that can be used to send and receive messages and calls
 		//
-		// Example: {"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
+		// Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
 		PhoneNumber PhoneNumber `json:"phone_number"`
 	} `json:"data"`
 
@@ -3816,7 +3816,7 @@ type MessageDeliveredEvent struct {
 
 			// PhoneNumber A phone number that can be used to send and receive messages and calls
 			//
-			// Example: {"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
+			// Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
 			PhoneNumber PhoneNumber `json:"phone_number"`
 		} `json:"conversation"`
 
@@ -3892,7 +3892,7 @@ type MessageFailedEvent struct {
 
 			// PhoneNumber A phone number that can be used to send and receive messages and calls
 			//
-			// Example: {"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
+			// Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
 			PhoneNumber PhoneNumber `json:"phone_number"`
 		} `json:"conversation"`
 
@@ -4041,7 +4041,7 @@ type MessageReceivedEvent struct {
 
 			// PhoneNumber A phone number that can be used to send and receive messages and calls
 			//
-			// Example: {"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
+			// Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
 			PhoneNumber PhoneNumber `json:"phone_number"`
 		} `json:"conversation"`
 
@@ -4117,7 +4117,7 @@ type MessageSentEvent struct {
 
 			// PhoneNumber A phone number that can be used to send and receive messages and calls
 			//
-			// Example: {"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
+			// Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
 			PhoneNumber PhoneNumber `json:"phone_number"`
 		} `json:"conversation"`
 
@@ -4387,8 +4387,13 @@ type Pagination struct {
 
 // PhoneNumber A phone number that can be used to send and receive messages and calls
 //
-// Example: {"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
+// Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
 type PhoneNumber struct {
+	// CallerIdNameId In phone number API responses, the outbound caller ID name registration ID (`cin_...`), or null if unassigned.
+	//
+	// Example: cin_01jsjwe4d9fx3tpymgtg958d9w
+	CallerIdNameId *string `json:"caller_id_name_id,omitempty"`
+
 	// Campaign Campaign attachment details for domestic local numbers, or null for other types of numbers and local numbers without a campaign
 	Campaign PhoneNumberCampaign `json:"campaign"`
 
@@ -4519,7 +4524,7 @@ type PhoneNumberImportedEventType string
 
 // PhoneNumberList A paginated list of phone numbers
 //
-// Example: {"data":[{"campaign":null,"campaign_id":null,"id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}],"pagination":{"next_cursor":null,"previous_cursor":null}}
+// Example: {"data":[{"caller_id_name_id":null,"campaign":null,"campaign_id":null,"id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}],"pagination":{"next_cursor":null,"previous_cursor":null}}
 type PhoneNumberList struct {
 	// Data The list of phone numbers
 	Data []PhoneNumber `json:"data"`
@@ -4592,8 +4597,13 @@ type PhoneNumberPurchaseParamsType string
 
 // PhoneNumberUpdateParams Updates a phone number's details.
 //
-// Example: {"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"location":"Downtown store"},"name":"Letty's Main Line"}
+// Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"location":"Downtown store"},"name":"Letty's Main Line"}
 type PhoneNumberUpdateParams struct {
+	// CallerIdNameId The outbound caller ID name registration ID (`cin_...`) from the same account. Use null to clear the assignment. Assignment requires an eligible local number that is active, fully provisioned, and unreleased.
+	//
+	// Example: cin_01jsjwe4d9fx3tpymgtg958d9w
+	CallerIdNameId *string `json:"caller_id_name_id,omitempty"`
+
 	// CampaignId Campaign ID to attach this number to (`cpn_...`).
 	//
 	// Example: cpn_01jjnn7s0zfx5tdcsxjfy93et2
