@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.5.3, 2026-11-30
+
+- Updated the docs for `UserParams.PhotoUrl`: it must be an HTTPS URL on port 443 with a public host and no credentials, and `null` clears the user's avatar.
+- Updated the docs for `UpdateUser`, `UpdateUserWithBody`, `UpdateUserWithResponse` and `UpdateUserWithBodyWithResponse`, and the matching `ClientInterface` and `ClientWithResponsesInterface` methods: the endpoint validates every submitted `photo_url`, including one already stored on the user. Omit `photo_url` to keep the current avatar.
+- Changed the `User` and `UserParams` examples to use `https://images.example.com/avatars/brian.jpg` as the photo URL.
+
 ## v0.5.2, 2026-11-28
 
 - Added `PhoneNumber.CallerIdNameId` (`*string`, JSON `caller_id_name_id`): the outbound caller ID name registration ID (`cin_...`), or null if unassigned.

@@ -5053,7 +5053,7 @@ type TollFreeCampaignUpdateParamsUseCases string
 
 // User A user of the app
 //
-// Example: {"first_name":"Brian","id":"usr_01j9dwavghe1ttppewekjjkfrx","last_name":"O'Conner","metadata":{"email":"boconner@toretti.family","user_id":"1234"},"photo_url":"https://toretti.family/people/brian.jpg"}
+// Example: {"first_name":"Brian","id":"usr_01j9dwavghe1ttppewekjjkfrx","last_name":"O'Conner","metadata":{"email":"boconner@toretti.family","user_id":"1234"},"photo_url":"https://images.example.com/avatars/brian.jpg"}
 type User struct {
 	// FirstName The user's first name.
 	FirstName string `json:"first_name"`
@@ -5084,7 +5084,7 @@ type UserList struct {
 
 // UserParams POST body for creating a user
 //
-// Example: {"first_name":"Brian","last_name":"O'Conner","metadata":{"email":"boconner@toretti.family","user_id":"1234"},"photo_url":"https://toretti.family/people/brian.jpg"}
+// Example: {"first_name":"Brian","last_name":"O'Conner","metadata":{"email":"boconner@toretti.family","user_id":"1234"},"photo_url":"https://images.example.com/avatars/brian.jpg"}
 type UserParams struct {
 	// FirstName The user's first name.
 	FirstName string `json:"first_name"`
@@ -5095,7 +5095,7 @@ type UserParams struct {
 	// Metadata Set of key-value pairs that will be stored with the object.
 	Metadata *Metadata `json:"metadata,omitempty"`
 
-	// PhotoUrl URL of a photo to be used as the user's avatar.
+	// PhotoUrl HTTPS URL on port 443 with a public host and no credentials. Set to null to clear the user's avatar.
 	PhotoUrl *string `json:"photo_url,omitempty"`
 }
 
@@ -6744,6 +6744,10 @@ type ClientInterface interface {
 	//
 	// Updates an existing User object.
 	//
+	// This endpoint validates every submitted `photo_url`, including a URL
+	// already stored on the user. Omit `photo_url` to keep the current avatar
+	// when you update other fields. Send `null` to clear it.
+	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /users/{id} (the `UpdateUser` operationId).
@@ -6752,6 +6756,10 @@ type ClientInterface interface {
 	// UpdateUser Update a user
 	//
 	// Updates an existing User object.
+	//
+	// This endpoint validates every submitted `photo_url`, including a URL
+	// already stored on the user. Omit `photo_url` to keep the current avatar
+	// when you update other fields. Send `null` to clear it.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -8008,6 +8016,10 @@ func (c *Client) GetUser(ctx context.Context, id string, reqEditors ...RequestEd
 //
 // Updates an existing User object.
 //
+// This endpoint validates every submitted `photo_url`, including a URL
+// already stored on the user. Omit `photo_url` to keep the current avatar
+// when you update other fields. Send `null` to clear it.
+//
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /users/{id} (the `UpdateUser` operationId).
@@ -8026,6 +8038,10 @@ func (c *Client) UpdateUserWithBody(ctx context.Context, id string, contentType 
 // UpdateUser Update a user
 //
 // Updates an existing User object.
+//
+// This endpoint validates every submitted `photo_url`, including a URL
+// already stored on the user. Omit `photo_url` to keep the current avatar
+// when you update other fields. Send `null` to clear it.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11238,6 +11254,10 @@ type ClientWithResponsesInterface interface {
 	//
 	// Updates an existing User object.
 	//
+	// This endpoint validates every submitted `photo_url`, including a URL
+	// already stored on the user. Omit `photo_url` to keep the current avatar
+	// when you update other fields. Send `null` to clear it.
+	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /users/{id} (the `UpdateUser` operationId).
@@ -11246,6 +11266,10 @@ type ClientWithResponsesInterface interface {
 	// UpdateUserWithResponse Update a user
 	//
 	// Updates an existing User object.
+	//
+	// This endpoint validates every submitted `photo_url`, including a URL
+	// already stored on the user. Omit `photo_url` to keep the current avatar
+	// when you update other fields. Send `null` to clear it.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -14723,6 +14747,10 @@ func (c *ClientWithResponses) GetUserWithResponse(ctx context.Context, id string
 //
 // Updates an existing User object.
 //
+// This endpoint validates every submitted `photo_url`, including a URL
+// already stored on the user. Omit `photo_url` to keep the current avatar
+// when you update other fields. Send `null` to clear it.
+//
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /users/{id} (the `UpdateUser` operationId).
@@ -14737,6 +14765,10 @@ func (c *ClientWithResponses) UpdateUserWithBodyWithResponse(ctx context.Context
 // UpdateUserWithResponse Update a user
 //
 // Updates an existing User object.
+//
+// This endpoint validates every submitted `photo_url`, including a URL
+// already stored on the user. Omit `photo_url` to keep the current avatar
+// when you update other fields. Send `null` to clear it.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
