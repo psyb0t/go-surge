@@ -987,6 +987,21 @@ func (e MessageSettingsParamsLinkShortening) Valid() bool {
 	}
 }
 
+// Defines values for NumberImportFailedEventType.
+const (
+	NumberImportFailedEventTypeNumberImportFailed NumberImportFailedEventType = "number_import.failed"
+)
+
+// Valid indicates whether the value is a known member of the NumberImportFailedEventType enum.
+func (e NumberImportFailedEventType) Valid() bool {
+	switch e {
+	case NumberImportFailedEventTypeNumberImportFailed:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for OrganizationContactTitle.
 const (
 	OrganizationContactTitleCeo            OrganizationContactTitle = "ceo"
@@ -4170,6 +4185,33 @@ type MessageSettingsParamsLinkShortening string
 // Metadata Set of key-value pairs that will be stored with the object.
 type Metadata map[string]string
 
+// NumberImportFailedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"failure_reason":"The account number does not match the losing carrier's records.","id":"pnir_01jjnn7s0zfx5tdcsxjfy93et2","phone_numbers":["+18015551234"]},"timestamp":"2024-10-21T23:29:41Z","type":"number_import.failed"}
+type NumberImportFailedEvent struct {
+	// AccountId The ID of the account in which this event occurred
+	AccountId string `json:"account_id"`
+
+	// Data The data associated with the event
+	Data struct {
+		// FailureReason The customer-visible reason the import could not be completed
+		FailureReason string `json:"failure_reason"`
+
+		// Id The unique identifier for the import request
+		Id string `json:"id"`
+
+		// PhoneNumbers The E.164 phone numbers in the import request
+		PhoneNumbers []string `json:"phone_numbers"`
+	} `json:"data"`
+
+	// Timestamp The timestamp when this event occurred, in ISO8601 format
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type The type of the event. Always `number_import.failed` for this event.
+	Type NumberImportFailedEventType `json:"type"`
+}
+
+// NumberImportFailedEventType The type of the event. Always `number_import.failed` for this event.
+type NumberImportFailedEventType string
+
 // Organization The legal entity on whose behalf the account will be operated.
 type Organization struct {
 	// Address The address of the organization's headquarters.
@@ -5406,6 +5448,9 @@ type MessageReceivedJSONRequestBody = MessageReceivedEvent
 
 // MessageSentJSONRequestBody defines body for MessageSent for application/json ContentType.
 type MessageSentJSONRequestBody = MessageSentEvent
+
+// NumberImportFailedJSONRequestBody defines body for NumberImportFailed for application/json ContentType.
+type NumberImportFailedJSONRequestBody = NumberImportFailedEvent
 
 // PhoneNumberAttachedToCampaignJSONRequestBody defines body for PhoneNumberAttachedToCampaign for application/json ContentType.
 type PhoneNumberAttachedToCampaignJSONRequestBody = PhoneNumberAttachedToCampaignEvent
@@ -16681,6 +16726,11 @@ type WebhookInitiatorInterface interface {
 
 	MessageSent(ctx context.Context, targetURL string, body MessageSentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// NumberImportFailedWithBody fires the numberImportFailed webhook with any body
+	NumberImportFailedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	NumberImportFailed(ctx context.Context, targetURL string, body NumberImportFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PhoneNumberAttachedToCampaignWithBody fires the phoneNumberAttachedToCampaign webhook with any body
 	PhoneNumberAttachedToCampaignWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -17028,6 +17078,30 @@ func (p *WebhookInitiator) MessageSentWithBody(ctx context.Context, targetURL st
 
 func (p *WebhookInitiator) MessageSent(ctx context.Context, targetURL string, body MessageSentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMessageSentWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) NumberImportFailedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewNumberImportFailedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) NumberImportFailed(ctx context.Context, targetURL string, body NumberImportFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewNumberImportFailedWebhookRequest(targetURL, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17550,6 +17624,37 @@ func NewMessageSentWebhookRequest(targetURL string, body MessageSentJSONRequestB
 
 // NewMessageSentWebhookRequestWithBody builds a POST request for the messageSent webhook with any body
 func NewMessageSentWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewNumberImportFailedWebhookRequest builds a application/json POST request for the numberImportFailed webhook
+func NewNumberImportFailedWebhookRequest(targetURL string, body NumberImportFailedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewNumberImportFailedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewNumberImportFailedWebhookRequestWithBody builds a POST request for the numberImportFailed webhook with any body
+func NewNumberImportFailedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 

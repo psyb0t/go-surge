@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.6.0, 2026-12-03
+
+- Added the `number_import.failed` webhook event: `NumberImportFailedEvent` with `AccountId`, `Data` (`FailureReason`, `Id`, `PhoneNumbers`), `Timestamp` and `Type`.
+- Added `NumberImportFailedEventType`, the value `NumberImportFailedEventTypeNumberImportFailed` and its `Valid` method, and the alias `NumberImportFailedJSONRequestBody`.
+- Added `WebhookInitiator.NumberImportFailed` and `WebhookInitiator.NumberImportFailedWithBody`, with the request builders `NewNumberImportFailedWebhookRequest` and `NewNumberImportFailedWebhookRequestWithBody`.
+- Breaking: `WebhookInitiatorInterface` has the new methods `NumberImportFailed` and `NumberImportFailedWithBody`. Custom implementations of the interface must add them. Code that only uses `WebhookInitiator` is not affected.
+
 ## v0.5.3, 2026-11-30
 
 - Updated the docs for `UserParams.PhotoUrl`: it must be an HTTPS URL on port 443 with a public host and no credentials, and `null` clears the user's avatar.
