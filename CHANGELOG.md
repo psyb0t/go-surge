@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.7.0, 2026-12-08
+
+- Added the `caller_id_name.submitted`, `caller_id_name.approved` and `caller_id_name.rejected` webhook events: `CallerIdNameSubmittedEvent`, `CallerIdNameApprovedEvent` and `CallerIdNameRejectedEvent`. Each has `AccountId`, `Data` (`DisplayName`, `Id`, `Status`), `Timestamp` and `Type`.
+- Added the event type and status enums with their `Valid` methods: `CallerIdNameSubmittedEventType`, `CallerIdNameApprovedEventType`, `CallerIdNameRejectedEventType`, `CallerIdNameSubmittedEventDataStatus` (`in_review`), `CallerIdNameApprovedEventDataStatus` and `CallerIdNameRejectedEventDataStatus`, and the aliases `CallerIdNameSubmittedJSONRequestBody`, `CallerIdNameApprovedJSONRequestBody` and `CallerIdNameRejectedJSONRequestBody`.
+- Added `WebhookInitiator.CallerIdNameSubmitted`, `CallerIdNameApproved` and `CallerIdNameRejected`, each with a `WithBody` variant, and the request builders `NewCallerIdNameSubmittedWebhookRequest`, `NewCallerIdNameApprovedWebhookRequest` and `NewCallerIdNameRejectedWebhookRequest`, each with a `WithBody` variant.
+- Added the `rcs` sender type: `ConversationPhoneNumberTypeRcs`, `PhoneNumberTypeRcs`, `PhoneNumberAttachedToCampaignEventDataTypeRcs` and `PhoneNumberImportedEventDataTypeRcs`. Each type's `Valid` method now accepts `rcs`.
+- Updated the docs for `BlastParams.From` and the `Number` and `Type` fields on the phone number types to mention RCS senders.
+- Breaking: `WebhookInitiatorInterface` has the six new methods `CallerIdNameSubmitted`, `CallerIdNameApproved`, `CallerIdNameRejected` and their `WithBody` variants. Custom implementations of the interface must add them. Code that only uses `WebhookInitiator` is not affected.
+
 ## v0.6.0, 2026-12-03
 
 - Added the `number_import.failed` webhook event: `NumberImportFailedEvent` with `AccountId`, `Data` (`FailureReason`, `Id`, `PhoneNumbers`), `Timestamp` and `Type`.

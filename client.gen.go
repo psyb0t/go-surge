@@ -276,6 +276,96 @@ func (e CallFlowEventCreatedEventType) Valid() bool {
 	}
 }
 
+// Defines values for CallerIdNameApprovedEventDataStatus.
+const (
+	CallerIdNameApprovedEventDataStatusApproved CallerIdNameApprovedEventDataStatus = "approved"
+)
+
+// Valid indicates whether the value is a known member of the CallerIdNameApprovedEventDataStatus enum.
+func (e CallerIdNameApprovedEventDataStatus) Valid() bool {
+	switch e {
+	case CallerIdNameApprovedEventDataStatusApproved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallerIdNameApprovedEventType.
+const (
+	CallerIdNameApprovedEventTypeCallerIdNameApproved CallerIdNameApprovedEventType = "caller_id_name.approved"
+)
+
+// Valid indicates whether the value is a known member of the CallerIdNameApprovedEventType enum.
+func (e CallerIdNameApprovedEventType) Valid() bool {
+	switch e {
+	case CallerIdNameApprovedEventTypeCallerIdNameApproved:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallerIdNameRejectedEventDataStatus.
+const (
+	CallerIdNameRejectedEventDataStatusRejected CallerIdNameRejectedEventDataStatus = "rejected"
+)
+
+// Valid indicates whether the value is a known member of the CallerIdNameRejectedEventDataStatus enum.
+func (e CallerIdNameRejectedEventDataStatus) Valid() bool {
+	switch e {
+	case CallerIdNameRejectedEventDataStatusRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallerIdNameRejectedEventType.
+const (
+	CallerIdNameRejectedEventTypeCallerIdNameRejected CallerIdNameRejectedEventType = "caller_id_name.rejected"
+)
+
+// Valid indicates whether the value is a known member of the CallerIdNameRejectedEventType enum.
+func (e CallerIdNameRejectedEventType) Valid() bool {
+	switch e {
+	case CallerIdNameRejectedEventTypeCallerIdNameRejected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallerIdNameSubmittedEventDataStatus.
+const (
+	CallerIdNameSubmittedEventDataStatusInReview CallerIdNameSubmittedEventDataStatus = "in_review"
+)
+
+// Valid indicates whether the value is a known member of the CallerIdNameSubmittedEventDataStatus enum.
+func (e CallerIdNameSubmittedEventDataStatus) Valid() bool {
+	switch e {
+	case CallerIdNameSubmittedEventDataStatusInReview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CallerIdNameSubmittedEventType.
+const (
+	CallerIdNameSubmittedEventTypeCallerIdNameSubmitted CallerIdNameSubmittedEventType = "caller_id_name.submitted"
+)
+
+// Valid indicates whether the value is a known member of the CallerIdNameSubmittedEventType enum.
+func (e CallerIdNameSubmittedEventType) Valid() bool {
+	switch e {
+	case CallerIdNameSubmittedEventTypeCallerIdNameSubmitted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CampaignIncludes.
 const (
 	CampaignIncludesAgeGated      CampaignIncludes = "age_gated"
@@ -677,6 +767,7 @@ const (
 	ConversationPhoneNumberTypeAlphanumeric ConversationPhoneNumberType = "alphanumeric"
 	ConversationPhoneNumberTypeDemo         ConversationPhoneNumberType = "demo"
 	ConversationPhoneNumberTypeLocal        ConversationPhoneNumberType = "local"
+	ConversationPhoneNumberTypeRcs          ConversationPhoneNumberType = "rcs"
 	ConversationPhoneNumberTypeShortCode    ConversationPhoneNumberType = "short_code"
 	ConversationPhoneNumberTypeTollFree     ConversationPhoneNumberType = "toll_free"
 )
@@ -689,6 +780,8 @@ func (e ConversationPhoneNumberType) Valid() bool {
 	case ConversationPhoneNumberTypeDemo:
 		return true
 	case ConversationPhoneNumberTypeLocal:
+		return true
+	case ConversationPhoneNumberTypeRcs:
 		return true
 	case ConversationPhoneNumberTypeShortCode:
 		return true
@@ -1660,6 +1753,7 @@ func (e OrganizationParamsType) Valid() bool {
 const (
 	PhoneNumberTypeAlphanumeric PhoneNumberType = "alphanumeric"
 	PhoneNumberTypeLocal        PhoneNumberType = "local"
+	PhoneNumberTypeRcs          PhoneNumberType = "rcs"
 	PhoneNumberTypeShortCode    PhoneNumberType = "short_code"
 	PhoneNumberTypeTollFree     PhoneNumberType = "toll_free"
 )
@@ -1670,6 +1764,8 @@ func (e PhoneNumberType) Valid() bool {
 	case PhoneNumberTypeAlphanumeric:
 		return true
 	case PhoneNumberTypeLocal:
+		return true
+	case PhoneNumberTypeRcs:
 		return true
 	case PhoneNumberTypeShortCode:
 		return true
@@ -1684,6 +1780,7 @@ func (e PhoneNumberType) Valid() bool {
 const (
 	PhoneNumberAttachedToCampaignEventDataTypeAlphanumeric PhoneNumberAttachedToCampaignEventDataType = "alphanumeric"
 	PhoneNumberAttachedToCampaignEventDataTypeLocal        PhoneNumberAttachedToCampaignEventDataType = "local"
+	PhoneNumberAttachedToCampaignEventDataTypeRcs          PhoneNumberAttachedToCampaignEventDataType = "rcs"
 	PhoneNumberAttachedToCampaignEventDataTypeShortCode    PhoneNumberAttachedToCampaignEventDataType = "short_code"
 	PhoneNumberAttachedToCampaignEventDataTypeTollFree     PhoneNumberAttachedToCampaignEventDataType = "toll_free"
 )
@@ -1694,6 +1791,8 @@ func (e PhoneNumberAttachedToCampaignEventDataType) Valid() bool {
 	case PhoneNumberAttachedToCampaignEventDataTypeAlphanumeric:
 		return true
 	case PhoneNumberAttachedToCampaignEventDataTypeLocal:
+		return true
+	case PhoneNumberAttachedToCampaignEventDataTypeRcs:
 		return true
 	case PhoneNumberAttachedToCampaignEventDataTypeShortCode:
 		return true
@@ -1747,6 +1846,7 @@ func (e PhoneNumberCampaignAttachmentStatus) Valid() bool {
 const (
 	PhoneNumberImportedEventDataTypeAlphanumeric PhoneNumberImportedEventDataType = "alphanumeric"
 	PhoneNumberImportedEventDataTypeLocal        PhoneNumberImportedEventDataType = "local"
+	PhoneNumberImportedEventDataTypeRcs          PhoneNumberImportedEventDataType = "rcs"
 	PhoneNumberImportedEventDataTypeShortCode    PhoneNumberImportedEventDataType = "short_code"
 	PhoneNumberImportedEventDataTypeTollFree     PhoneNumberImportedEventDataType = "toll_free"
 )
@@ -1757,6 +1857,8 @@ func (e PhoneNumberImportedEventDataType) Valid() bool {
 	case PhoneNumberImportedEventDataTypeAlphanumeric:
 		return true
 	case PhoneNumberImportedEventDataTypeLocal:
+		return true
+	case PhoneNumberImportedEventDataTypeRcs:
 		return true
 	case PhoneNumberImportedEventDataTypeShortCode:
 		return true
@@ -2972,7 +3074,7 @@ type BlastParams struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Contacts *[]string `json:"contacts,omitempty"`
 
-	// From The sender for the blast. This can be either the phone number in E.164 format or a Surge phone number id. If not provided, the account's default phone number is used.
+	// From The sender for the blast. This can be either the phone number in E.164 format or a Surge sender ID (including RCS). If not provided, the account's default phone number is used.
 	//
 	// Example: +18015552345
 	From *string `json:"from,omitempty"`
@@ -3182,6 +3284,96 @@ type CallFlowEventCreatedEvent_Data_Metadata_AdditionalProperties struct {
 
 // CallFlowEventCreatedEventType The type of the event. Always `call_flow_event.created` for this event.
 type CallFlowEventCreatedEventType string
+
+// CallerIdNameApprovedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"approved"},"timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.approved"}
+type CallerIdNameApprovedEvent struct {
+	// AccountId The ID of the account in which this event occurred
+	AccountId string `json:"account_id"`
+
+	// Data The data associated with the event
+	Data struct {
+		// DisplayName The registered caller ID name
+		DisplayName string `json:"display_name"`
+
+		// Id The caller ID name registration ID
+		Id string `json:"id"`
+
+		// Status The registration status. Always `approved` for this event.
+		Status CallerIdNameApprovedEventDataStatus `json:"status"`
+	} `json:"data"`
+
+	// Timestamp The timestamp when this event occurred, in ISO8601 format
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type The type of the event. Always `caller_id_name.approved` for this event.
+	Type CallerIdNameApprovedEventType `json:"type"`
+}
+
+// CallerIdNameApprovedEventDataStatus The registration status. Always `approved` for this event.
+type CallerIdNameApprovedEventDataStatus string
+
+// CallerIdNameApprovedEventType The type of the event. Always `caller_id_name.approved` for this event.
+type CallerIdNameApprovedEventType string
+
+// CallerIdNameRejectedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"rejected"},"timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.rejected"}
+type CallerIdNameRejectedEvent struct {
+	// AccountId The ID of the account in which this event occurred
+	AccountId string `json:"account_id"`
+
+	// Data The data associated with the event
+	Data struct {
+		// DisplayName The registered caller ID name
+		DisplayName string `json:"display_name"`
+
+		// Id The caller ID name registration ID
+		Id string `json:"id"`
+
+		// Status The registration status. Always `rejected` for this event.
+		Status CallerIdNameRejectedEventDataStatus `json:"status"`
+	} `json:"data"`
+
+	// Timestamp The timestamp when this event occurred, in ISO8601 format
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type The type of the event. Always `caller_id_name.rejected` for this event.
+	Type CallerIdNameRejectedEventType `json:"type"`
+}
+
+// CallerIdNameRejectedEventDataStatus The registration status. Always `rejected` for this event.
+type CallerIdNameRejectedEventDataStatus string
+
+// CallerIdNameRejectedEventType The type of the event. Always `caller_id_name.rejected` for this event.
+type CallerIdNameRejectedEventType string
+
+// CallerIdNameSubmittedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"in_review"},"timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.submitted"}
+type CallerIdNameSubmittedEvent struct {
+	// AccountId The ID of the account in which this event occurred
+	AccountId string `json:"account_id"`
+
+	// Data The data associated with the event
+	Data struct {
+		// DisplayName The registered caller ID name
+		DisplayName string `json:"display_name"`
+
+		// Id The caller ID name registration ID
+		Id string `json:"id"`
+
+		// Status The registration status. Always `in_review` for this event.
+		Status CallerIdNameSubmittedEventDataStatus `json:"status"`
+	} `json:"data"`
+
+	// Timestamp The timestamp when this event occurred, in ISO8601 format
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type The type of the event. Always `caller_id_name.submitted` for this event.
+	Type CallerIdNameSubmittedEventType `json:"type"`
+}
+
+// CallerIdNameSubmittedEventDataStatus The registration status. Always `in_review` for this event.
+type CallerIdNameSubmittedEventDataStatus string
+
+// CallerIdNameSubmittedEventType The type of the event. Always `caller_id_name.submitted` for this event.
+type CallerIdNameSubmittedEventType string
 
 // Campaign A campaign represents the context in which one or more of your phone numbers communicates with your contacts. Consent and opt-outs are tied to the campaign.
 //
@@ -3677,16 +3869,16 @@ type ConversationPhoneNumber struct {
 	// Name A human-readable name for the phone number
 	Name *string `json:"name"`
 
-	// Number The sender address: an E.164 phone number, a short code, or an alphanumeric sender ID.
+	// Number The sender address: an E.164 phone number, a short code, an alphanumeric sender ID, or an RCS sender address.
 	//
 	// Example: +18015551234
 	Number string `json:"number"`
 
-	// Type Whether the phone number is alphanumeric, demo, local, short code, or toll-free
+	// Type Whether the phone number is alphanumeric, demo, local, RCS, short code, or toll-free
 	Type ConversationPhoneNumberType `json:"type"`
 }
 
-// ConversationPhoneNumberType Whether the phone number is alphanumeric, demo, local, short code, or toll-free
+// ConversationPhoneNumberType Whether the phone number is alphanumeric, demo, local, RCS, short code, or toll-free
 type ConversationPhoneNumberType string
 
 // Error An error response
@@ -3997,7 +4189,7 @@ type MessageParams1 struct {
 	// Body The message body.
 	Body *string `json:"body,omitempty"`
 
-	// From The sender's phone number in E.164 format or phone number ID. If omitted, uses the account's default phone number. Cannot be used together with 'conversation'.
+	// From The sender's phone number in E.164 format or Surge sender ID (including RCS). If omitted, uses the account's default phone number. Cannot be used together with 'conversation'.
 	//
 	// Example: +18015552345
 	From *string `json:"from,omitempty"`
@@ -4452,16 +4644,16 @@ type PhoneNumber struct {
 	// Name A human-readable name for the phone number
 	Name *string `json:"name"`
 
-	// Number The sender address: an E.164 phone number, a short code, or an alphanumeric sender ID.
+	// Number The sender address: an E.164 phone number, a short code, an alphanumeric sender ID, or an RCS sender address.
 	//
 	// Example: +18015551234
 	Number string `json:"number"`
 
-	// Type Whether the phone number is alphanumeric, local, short code, or toll-free
+	// Type Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
 	Type PhoneNumberType `json:"type"`
 }
 
-// PhoneNumberType Whether the phone number is alphanumeric, local, short code, or toll-free
+// PhoneNumberType Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
 type PhoneNumberType string
 
 // PhoneNumberAttachedToCampaignEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"},"timestamp":"2024-10-21T23:29:41Z","type":"phone_number.attached_to_campaign"}
@@ -4487,10 +4679,10 @@ type PhoneNumberAttachedToCampaignEvent struct {
 		// Name A human-readable name for the phone number
 		Name *string `json:"name"`
 
-		// Number The sender address: an E.164 phone number, a short code, or an alphanumeric sender ID.
+		// Number The sender address: an E.164 phone number, a short code, an alphanumeric sender ID, or an RCS sender address.
 		Number string `json:"number"`
 
-		// Type Whether the phone number is alphanumeric, local, short code, or toll-free
+		// Type Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
 		Type PhoneNumberAttachedToCampaignEventDataType `json:"type"`
 	} `json:"data"`
 
@@ -4501,7 +4693,7 @@ type PhoneNumberAttachedToCampaignEvent struct {
 	Type PhoneNumberAttachedToCampaignEventType `json:"type"`
 }
 
-// PhoneNumberAttachedToCampaignEventDataType Whether the phone number is alphanumeric, local, short code, or toll-free
+// PhoneNumberAttachedToCampaignEventDataType Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
 type PhoneNumberAttachedToCampaignEventDataType string
 
 // PhoneNumberAttachedToCampaignEventType The type of the event. Always `phone_number.attached_to_campaign` for this event.
@@ -4544,10 +4736,10 @@ type PhoneNumberImportedEvent struct {
 		// Name A human-readable name for the phone number
 		Name *string `json:"name"`
 
-		// Number The sender address: an E.164 phone number, a short code, or an alphanumeric sender ID.
+		// Number The sender address: an E.164 phone number, a short code, an alphanumeric sender ID, or an RCS sender address.
 		Number string `json:"number"`
 
-		// Type Whether the phone number is alphanumeric, local, short code, or toll-free
+		// Type Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
 		Type PhoneNumberImportedEventDataType `json:"type"`
 	} `json:"data"`
 
@@ -4558,7 +4750,7 @@ type PhoneNumberImportedEvent struct {
 	Type PhoneNumberImportedEventType `json:"type"`
 }
 
-// PhoneNumberImportedEventDataType Whether the phone number is alphanumeric, local, short code, or toll-free
+// PhoneNumberImportedEventDataType Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
 type PhoneNumberImportedEventDataType string
 
 // PhoneNumberImportedEventType The type of the event. Always `phone_number.imported` for this event.
@@ -4641,7 +4833,7 @@ type PhoneNumberPurchaseParamsType string
 //
 // Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"location":"Downtown store"},"name":"Letty's Main Line"}
 type PhoneNumberUpdateParams struct {
-	// CallerIdNameId The outbound caller ID name registration ID (`cin_...`) from the same account. Use null to clear the assignment. Assignment requires an eligible local number that is active, fully provisioned, and unreleased.
+	// CallerIdNameId The outbound caller ID name registration ID (`cin_...`) from the same account. Use null to clear the assignment. Assignment requires an eligible US local number that is active, fully provisioned, and unreleased.
 	//
 	// Example: cin_01jsjwe4d9fx3tpymgtg958d9w
 	CallerIdNameId *string `json:"caller_id_name_id,omitempty"`
@@ -5412,6 +5604,15 @@ type CallEndedJSONRequestBody = CallEndedEvent
 
 // CallFlowEventCreatedJSONRequestBody defines body for CallFlowEventCreated for application/json ContentType.
 type CallFlowEventCreatedJSONRequestBody = CallFlowEventCreatedEvent
+
+// CallerIdNameApprovedJSONRequestBody defines body for CallerIdNameApproved for application/json ContentType.
+type CallerIdNameApprovedJSONRequestBody = CallerIdNameApprovedEvent
+
+// CallerIdNameRejectedJSONRequestBody defines body for CallerIdNameRejected for application/json ContentType.
+type CallerIdNameRejectedJSONRequestBody = CallerIdNameRejectedEvent
+
+// CallerIdNameSubmittedJSONRequestBody defines body for CallerIdNameSubmitted for application/json ContentType.
+type CallerIdNameSubmittedJSONRequestBody = CallerIdNameSubmittedEvent
 
 // CampaignApprovedJSONRequestBody defines body for CampaignApproved for application/json ContentType.
 type CampaignApprovedJSONRequestBody = CampaignApprovedEvent
@@ -16666,6 +16867,21 @@ type WebhookInitiatorInterface interface {
 
 	CallFlowEventCreated(ctx context.Context, targetURL string, body CallFlowEventCreatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CallerIdNameApprovedWithBody fires the callerIdNameApproved webhook with any body
+	CallerIdNameApprovedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CallerIdNameApproved(ctx context.Context, targetURL string, body CallerIdNameApprovedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallerIdNameRejectedWithBody fires the callerIdNameRejected webhook with any body
+	CallerIdNameRejectedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CallerIdNameRejected(ctx context.Context, targetURL string, body CallerIdNameRejectedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CallerIdNameSubmittedWithBody fires the callerIdNameSubmitted webhook with any body
+	CallerIdNameSubmittedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CallerIdNameSubmitted(ctx context.Context, targetURL string, body CallerIdNameSubmittedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CampaignApprovedWithBody fires the campaignApproved webhook with any body
 	CampaignApprovedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -16790,6 +17006,78 @@ func (p *WebhookInitiator) CallFlowEventCreatedWithBody(ctx context.Context, tar
 
 func (p *WebhookInitiator) CallFlowEventCreated(ctx context.Context, targetURL string, body CallFlowEventCreatedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCallFlowEventCreatedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) CallerIdNameApprovedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallerIdNameApprovedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) CallerIdNameApproved(ctx context.Context, targetURL string, body CallerIdNameApprovedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallerIdNameApprovedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) CallerIdNameRejectedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallerIdNameRejectedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) CallerIdNameRejected(ctx context.Context, targetURL string, body CallerIdNameRejectedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallerIdNameRejectedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) CallerIdNameSubmittedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallerIdNameSubmittedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) CallerIdNameSubmitted(ctx context.Context, targetURL string, body CallerIdNameSubmittedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCallerIdNameSubmittedWebhookRequest(targetURL, body)
 	if err != nil {
 		return nil, err
 	}
@@ -17252,6 +17540,99 @@ func NewCallFlowEventCreatedWebhookRequest(targetURL string, body CallFlowEventC
 
 // NewCallFlowEventCreatedWebhookRequestWithBody builds a POST request for the callFlowEventCreated webhook with any body
 func NewCallFlowEventCreatedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallerIdNameApprovedWebhookRequest builds a application/json POST request for the callerIdNameApproved webhook
+func NewCallerIdNameApprovedWebhookRequest(targetURL string, body CallerIdNameApprovedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallerIdNameApprovedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewCallerIdNameApprovedWebhookRequestWithBody builds a POST request for the callerIdNameApproved webhook with any body
+func NewCallerIdNameApprovedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallerIdNameRejectedWebhookRequest builds a application/json POST request for the callerIdNameRejected webhook
+func NewCallerIdNameRejectedWebhookRequest(targetURL string, body CallerIdNameRejectedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallerIdNameRejectedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewCallerIdNameRejectedWebhookRequestWithBody builds a POST request for the callerIdNameRejected webhook with any body
+func NewCallerIdNameRejectedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewCallerIdNameSubmittedWebhookRequest builds a application/json POST request for the callerIdNameSubmitted webhook
+func NewCallerIdNameSubmittedWebhookRequest(targetURL string, body CallerIdNameSubmittedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCallerIdNameSubmittedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewCallerIdNameSubmittedWebhookRequestWithBody builds a POST request for the callerIdNameSubmitted webhook with any body
+func NewCallerIdNameSubmittedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 
