@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.0, 2026-12-10
+
+- Breaking: removed the `rcs` sender type again: `ConversationPhoneNumberTypeRcs`, `PhoneNumberTypeRcs`, `PhoneNumberAttachedToCampaignEventDataTypeRcs` and `PhoneNumberImportedEventDataTypeRcs`. Code that references these constants must stop using them.
+- The `Valid` method on `ConversationPhoneNumberType`, `PhoneNumberType`, `PhoneNumberAttachedToCampaignEventDataType` and `PhoneNumberImportedEventDataType` no longer accepts `rcs`.
+- Updated the docs for `BlastParams.From` and `MessageParams1.From`: the sender is an E.164 number or a Surge phone number id, with no mention of RCS.
+- Updated the docs for the `Number` and `Type` fields on `ConversationPhoneNumber` and `PhoneNumber`, and for `ConversationPhoneNumberType`, to drop RCS senders.
+
 ## v0.7.0, 2026-12-08
 
 - Added the `caller_id_name.submitted`, `caller_id_name.approved` and `caller_id_name.rejected` webhook events: `CallerIdNameSubmittedEvent`, `CallerIdNameApprovedEvent` and `CallerIdNameRejectedEvent`. Each has `AccountId`, `Data` (`DisplayName`, `Id`, `Status`), `Timestamp` and `Type`.

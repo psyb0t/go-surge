@@ -767,7 +767,6 @@ const (
 	ConversationPhoneNumberTypeAlphanumeric ConversationPhoneNumberType = "alphanumeric"
 	ConversationPhoneNumberTypeDemo         ConversationPhoneNumberType = "demo"
 	ConversationPhoneNumberTypeLocal        ConversationPhoneNumberType = "local"
-	ConversationPhoneNumberTypeRcs          ConversationPhoneNumberType = "rcs"
 	ConversationPhoneNumberTypeShortCode    ConversationPhoneNumberType = "short_code"
 	ConversationPhoneNumberTypeTollFree     ConversationPhoneNumberType = "toll_free"
 )
@@ -780,8 +779,6 @@ func (e ConversationPhoneNumberType) Valid() bool {
 	case ConversationPhoneNumberTypeDemo:
 		return true
 	case ConversationPhoneNumberTypeLocal:
-		return true
-	case ConversationPhoneNumberTypeRcs:
 		return true
 	case ConversationPhoneNumberTypeShortCode:
 		return true
@@ -1753,7 +1750,6 @@ func (e OrganizationParamsType) Valid() bool {
 const (
 	PhoneNumberTypeAlphanumeric PhoneNumberType = "alphanumeric"
 	PhoneNumberTypeLocal        PhoneNumberType = "local"
-	PhoneNumberTypeRcs          PhoneNumberType = "rcs"
 	PhoneNumberTypeShortCode    PhoneNumberType = "short_code"
 	PhoneNumberTypeTollFree     PhoneNumberType = "toll_free"
 )
@@ -1764,8 +1760,6 @@ func (e PhoneNumberType) Valid() bool {
 	case PhoneNumberTypeAlphanumeric:
 		return true
 	case PhoneNumberTypeLocal:
-		return true
-	case PhoneNumberTypeRcs:
 		return true
 	case PhoneNumberTypeShortCode:
 		return true
@@ -1780,7 +1774,6 @@ func (e PhoneNumberType) Valid() bool {
 const (
 	PhoneNumberAttachedToCampaignEventDataTypeAlphanumeric PhoneNumberAttachedToCampaignEventDataType = "alphanumeric"
 	PhoneNumberAttachedToCampaignEventDataTypeLocal        PhoneNumberAttachedToCampaignEventDataType = "local"
-	PhoneNumberAttachedToCampaignEventDataTypeRcs          PhoneNumberAttachedToCampaignEventDataType = "rcs"
 	PhoneNumberAttachedToCampaignEventDataTypeShortCode    PhoneNumberAttachedToCampaignEventDataType = "short_code"
 	PhoneNumberAttachedToCampaignEventDataTypeTollFree     PhoneNumberAttachedToCampaignEventDataType = "toll_free"
 )
@@ -1791,8 +1784,6 @@ func (e PhoneNumberAttachedToCampaignEventDataType) Valid() bool {
 	case PhoneNumberAttachedToCampaignEventDataTypeAlphanumeric:
 		return true
 	case PhoneNumberAttachedToCampaignEventDataTypeLocal:
-		return true
-	case PhoneNumberAttachedToCampaignEventDataTypeRcs:
 		return true
 	case PhoneNumberAttachedToCampaignEventDataTypeShortCode:
 		return true
@@ -1846,7 +1837,6 @@ func (e PhoneNumberCampaignAttachmentStatus) Valid() bool {
 const (
 	PhoneNumberImportedEventDataTypeAlphanumeric PhoneNumberImportedEventDataType = "alphanumeric"
 	PhoneNumberImportedEventDataTypeLocal        PhoneNumberImportedEventDataType = "local"
-	PhoneNumberImportedEventDataTypeRcs          PhoneNumberImportedEventDataType = "rcs"
 	PhoneNumberImportedEventDataTypeShortCode    PhoneNumberImportedEventDataType = "short_code"
 	PhoneNumberImportedEventDataTypeTollFree     PhoneNumberImportedEventDataType = "toll_free"
 )
@@ -1857,8 +1847,6 @@ func (e PhoneNumberImportedEventDataType) Valid() bool {
 	case PhoneNumberImportedEventDataTypeAlphanumeric:
 		return true
 	case PhoneNumberImportedEventDataTypeLocal:
-		return true
-	case PhoneNumberImportedEventDataTypeRcs:
 		return true
 	case PhoneNumberImportedEventDataTypeShortCode:
 		return true
@@ -3074,7 +3062,7 @@ type BlastParams struct {
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Contacts *[]string `json:"contacts,omitempty"`
 
-	// From The sender for the blast. This can be either the phone number in E.164 format or a Surge sender ID (including RCS). If not provided, the account's default phone number is used.
+	// From The sender for the blast. This can be either the phone number in E.164 format or a Surge phone number id. If not provided, the account's default phone number is used.
 	//
 	// Example: +18015552345
 	From *string `json:"from,omitempty"`
@@ -3869,16 +3857,16 @@ type ConversationPhoneNumber struct {
 	// Name A human-readable name for the phone number
 	Name *string `json:"name"`
 
-	// Number The sender address: an E.164 phone number, a short code, an alphanumeric sender ID, or an RCS sender address.
+	// Number The sender address: an E.164 phone number, a short code, or an alphanumeric sender ID.
 	//
 	// Example: +18015551234
 	Number string `json:"number"`
 
-	// Type Whether the phone number is alphanumeric, demo, local, RCS, short code, or toll-free
+	// Type Whether the phone number is alphanumeric, demo, local, short code, or toll-free
 	Type ConversationPhoneNumberType `json:"type"`
 }
 
-// ConversationPhoneNumberType Whether the phone number is alphanumeric, demo, local, RCS, short code, or toll-free
+// ConversationPhoneNumberType Whether the phone number is alphanumeric, demo, local, short code, or toll-free
 type ConversationPhoneNumberType string
 
 // Error An error response
@@ -4189,7 +4177,7 @@ type MessageParams1 struct {
 	// Body The message body.
 	Body *string `json:"body,omitempty"`
 
-	// From The sender's phone number in E.164 format or Surge sender ID (including RCS). If omitted, uses the account's default phone number. Cannot be used together with 'conversation'.
+	// From The sender's phone number in E.164 format or phone number ID. If omitted, uses the account's default phone number. Cannot be used together with 'conversation'.
 	//
 	// Example: +18015552345
 	From *string `json:"from,omitempty"`
@@ -4644,16 +4632,16 @@ type PhoneNumber struct {
 	// Name A human-readable name for the phone number
 	Name *string `json:"name"`
 
-	// Number The sender address: an E.164 phone number, a short code, an alphanumeric sender ID, or an RCS sender address.
+	// Number The sender address: an E.164 phone number, a short code, or an alphanumeric sender ID.
 	//
 	// Example: +18015551234
 	Number string `json:"number"`
 
-	// Type Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
+	// Type Whether the phone number is alphanumeric, local, short code, or toll-free
 	Type PhoneNumberType `json:"type"`
 }
 
-// PhoneNumberType Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
+// PhoneNumberType Whether the phone number is alphanumeric, local, short code, or toll-free
 type PhoneNumberType string
 
 // PhoneNumberAttachedToCampaignEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"},"timestamp":"2024-10-21T23:29:41Z","type":"phone_number.attached_to_campaign"}
@@ -4679,10 +4667,10 @@ type PhoneNumberAttachedToCampaignEvent struct {
 		// Name A human-readable name for the phone number
 		Name *string `json:"name"`
 
-		// Number The sender address: an E.164 phone number, a short code, an alphanumeric sender ID, or an RCS sender address.
+		// Number The sender address: an E.164 phone number, a short code, or an alphanumeric sender ID.
 		Number string `json:"number"`
 
-		// Type Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
+		// Type Whether the phone number is alphanumeric, local, short code, or toll-free
 		Type PhoneNumberAttachedToCampaignEventDataType `json:"type"`
 	} `json:"data"`
 
@@ -4693,7 +4681,7 @@ type PhoneNumberAttachedToCampaignEvent struct {
 	Type PhoneNumberAttachedToCampaignEventType `json:"type"`
 }
 
-// PhoneNumberAttachedToCampaignEventDataType Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
+// PhoneNumberAttachedToCampaignEventDataType Whether the phone number is alphanumeric, local, short code, or toll-free
 type PhoneNumberAttachedToCampaignEventDataType string
 
 // PhoneNumberAttachedToCampaignEventType The type of the event. Always `phone_number.attached_to_campaign` for this event.
@@ -4736,10 +4724,10 @@ type PhoneNumberImportedEvent struct {
 		// Name A human-readable name for the phone number
 		Name *string `json:"name"`
 
-		// Number The sender address: an E.164 phone number, a short code, an alphanumeric sender ID, or an RCS sender address.
+		// Number The sender address: an E.164 phone number, a short code, or an alphanumeric sender ID.
 		Number string `json:"number"`
 
-		// Type Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
+		// Type Whether the phone number is alphanumeric, local, short code, or toll-free
 		Type PhoneNumberImportedEventDataType `json:"type"`
 	} `json:"data"`
 
@@ -4750,7 +4738,7 @@ type PhoneNumberImportedEvent struct {
 	Type PhoneNumberImportedEventType `json:"type"`
 }
 
-// PhoneNumberImportedEventDataType Whether the phone number is alphanumeric, local, RCS, short code, or toll-free
+// PhoneNumberImportedEventDataType Whether the phone number is alphanumeric, local, short code, or toll-free
 type PhoneNumberImportedEventDataType string
 
 // PhoneNumberImportedEventType The type of the event. Always `phone_number.imported` for this event.
