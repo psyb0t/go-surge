@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.8.1, 2026-12-11
+
+- Raised the `go` directive in `go.mod` from 1.26.11 to 1.26.12. Consumers now need Go 1.26.12 or newer.
+- The Go 1.26.12 toolchain fixes three standard library `govulncheck` findings, such as GO-2026-7049 in `net/http`.
+- Updated `Dockerfile.dev` to the `golang:1.26.12-trixie` image and the setup reference to name Go 1.26.12.
+- No exported API changes.
+
 ## v0.8.0, 2026-12-10
 
 - Breaking: removed the `rcs` sender type again: `ConversationPhoneNumberTypeRcs`, `PhoneNumberTypeRcs`, `PhoneNumberAttachedToCampaignEventDataTypeRcs` and `PhoneNumberImportedEventDataTypeRcs`. Code that references these constants must stop using them.
