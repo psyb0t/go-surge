@@ -6814,6 +6814,13 @@ type ClientInterface interface {
 	// Corresponds with POST /audiences/{audience_id}/contacts (the `AddContactToAudience` operationId).
 	AddContactToAudience(ctx context.Context, audienceId string, body AddContactToAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RemoveContactFromAudience Remove a contact from an audience
+	//
+	// Removes a contact's membership in a manual audience. The contact remains in the account.
+	//
+	// Corresponds with DELETE /audiences/{audience_id}/contacts/{contact_id} (the `RemoveContactFromAudience` operationId).
+	RemoveContactFromAudience(ctx context.Context, audienceId string, contactId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DeleteBlockedContact Unblock a contact
 	//
 	// Removes the block without changing contacts, message history, or messaging consent.
@@ -7876,6 +7883,23 @@ func (c *Client) AddContactToAudienceWithBody(ctx context.Context, audienceId st
 // Corresponds with POST /audiences/{audience_id}/contacts (the `AddContactToAudience` operationId).
 func (c *Client) AddContactToAudience(ctx context.Context, audienceId string, body AddContactToAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAddContactToAudienceRequest(c.Server, audienceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveContactFromAudience Remove a contact from an audience
+//
+// Removes a contact's membership in a manual audience. The contact remains in the account.
+//
+// Corresponds with DELETE /audiences/{audience_id}/contacts/{contact_id} (the `RemoveContactFromAudience` operationId).
+func (c *Client) RemoveContactFromAudience(ctx context.Context, audienceId string, contactId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveContactFromAudienceRequest(c.Server, audienceId, contactId)
 	if err != nil {
 		return nil, err
 	}
@@ -10066,6 +10090,47 @@ func NewAddContactToAudienceRequestWithBody(server string, audienceId string, co
 	return req, nil
 }
 
+// NewRemoveContactFromAudienceRequest constructs an http.Request for the RemoveContactFromAudience method
+func NewRemoveContactFromAudienceRequest(server string, audienceId string, contactId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "audience_id", audienceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "contact_id", contactId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/audiences/%s/contacts/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewDeleteBlockedContactRequest constructs an http.Request for the DeleteBlockedContact method
 func NewDeleteBlockedContactRequest(server string, id string) (*http.Request, error) {
 	var err error
@@ -11299,6 +11364,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /audiences/{audience_id}/contacts (the `AddContactToAudience` operationId).
 	AddContactToAudienceWithResponse(ctx context.Context, audienceId string, body AddContactToAudienceJSONRequestBody, reqEditors ...RequestEditorFn) (*AddContactToAudienceResponse, error)
+
+	// RemoveContactFromAudienceWithResponse Remove a contact from an audience
+	//
+	// Removes a contact's membership in a manual audience. The contact remains in the account.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /audiences/{audience_id}/contacts/{contact_id} (the `RemoveContactFromAudience` operationId).
+	RemoveContactFromAudienceWithResponse(ctx context.Context, audienceId string, contactId string, reqEditors ...RequestEditorFn) (*RemoveContactFromAudienceResponse, error)
 
 	// DeleteBlockedContactWithResponse Unblock a contact
 	//
@@ -13029,6 +13103,47 @@ func (r AddContactToAudienceResponse) ContentType() string {
 	return ""
 }
 
+type RemoveContactFromAudienceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RemoveContactFromAudienceResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveContactFromAudienceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveContactFromAudienceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveContactFromAudienceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveContactFromAudienceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DeleteBlockedContactResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -14673,6 +14788,21 @@ func (c *ClientWithResponses) AddContactToAudienceWithResponse(ctx context.Conte
 	return ParseAddContactToAudienceResponse(rsp)
 }
 
+// RemoveContactFromAudienceWithResponse Remove a contact from an audience
+//
+// Removes a contact's membership in a manual audience. The contact remains in the account.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /audiences/{audience_id}/contacts/{contact_id} (the `RemoveContactFromAudience` operationId).
+func (c *ClientWithResponses) RemoveContactFromAudienceWithResponse(ctx context.Context, audienceId string, contactId string, reqEditors ...RequestEditorFn) (*RemoveContactFromAudienceResponse, error) {
+	rsp, err := c.RemoveContactFromAudience(ctx, audienceId, contactId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveContactFromAudienceResponse(rsp)
+}
+
 // DeleteBlockedContactWithResponse Unblock a contact
 //
 // Removes the block without changing contacts, message history, or messaging consent.
@@ -16109,6 +16239,35 @@ func ParseAddContactToAudienceResponse(rsp *http.Response) (*AddContactToAudienc
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveContactFromAudienceResponse parses an HTTP response from a RemoveContactFromAudienceWithResponse call
+func ParseRemoveContactFromAudienceResponse(rsp *http.Response) (*RemoveContactFromAudienceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveContactFromAudienceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorResponse

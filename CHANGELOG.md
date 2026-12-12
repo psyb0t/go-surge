@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.0, 2026-12-12
+
+- Breaking: added `RemoveContactFromAudience` to the `ClientInterface` interface and `RemoveContactFromAudienceWithResponse` to `ClientWithResponsesInterface`. Custom types or mocks that implement these interfaces must add the new methods.
+- Added `(*Client).RemoveContactFromAudience` and `(*ClientWithResponses).RemoveContactFromAudienceWithResponse`. They call `DELETE /audiences/{audience_id}/contacts/{contact_id}` and remove a contact from a manual audience. The contact stays in the account.
+- Added `NewRemoveContactFromAudienceRequest`, `ParseRemoveContactFromAudienceResponse` and the `RemoveContactFromAudienceResponse` type.
+
 ## v0.8.1, 2026-12-11
 
 - Raised the `go` directive in `go.mod` from 1.26.11 to 1.26.12. Consumers now need Go 1.26.12 or newer.
