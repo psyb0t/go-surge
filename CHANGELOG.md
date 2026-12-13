@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.9.1, 2026-12-13
+
+- Added the `Id` field (`string`, JSON `id`) to every webhook event type: `CallEndedEvent`, `CallFlowEventCreatedEvent`, `CallerIdNameSubmittedEvent`, `CallerIdNameApprovedEvent`, `CallerIdNameRejectedEvent`, `CampaignSubmittedEvent`, `CampaignApprovedEvent`, `CampaignRejectedEvent`, `CampaignWarningEvent`, `ContactOptedInEvent`, `ContactOptedOutEvent`, `ConversationCreatedEvent`, `LinkFollowedEvent`, `MessageSentEvent`, `MessageDeliveredEvent`, `MessageFailedEvent`, `MessageReceivedEvent`, `NumberImportFailedEvent`, `PhoneNumberAttachedToCampaignEvent`, `PhoneNumberImportedEvent`, `RecordingCompletedEvent` and `VoicemailReceivedEvent`.
+- The event `Id` matches the `webhook-id` header and stays the same across retries and replays, so callers can use it to deduplicate deliveries.
+- Updated the example payloads in the docs for these event types to include an `id` such as `evt_01jav96823f9x9054d6gyzpp16`.
+- No removed or renamed API. Code that builds these structs with unkeyed literals must add the new field.
+
 ## v0.9.0, 2026-12-12
 
 - Breaking: added `RemoveContactFromAudience` to the `ClientInterface` interface and `RemoveContactFromAudienceWithResponse` to `ClientWithResponsesInterface`. Custom types or mocks that implement these interfaces must add the new methods.

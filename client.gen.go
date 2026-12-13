@@ -3144,7 +3144,7 @@ type BrandVerificationMessageResponse struct {
 // BrandVerificationMessageResponseStatus Indicates the OTP send job was enqueued successfully.
 type BrandVerificationMessageResponseStatus string
 
-// CallEndedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"duration":184,"from":"+18015551234","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2025-03-31T21:01:37Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","status":"completed","to":"+18015556789"},"timestamp":"2024-10-21T23:29:41Z","type":"call.ended"}
+// CallEndedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"duration":184,"from":"+18015551234","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2025-03-31T21:01:37Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","status":"completed","to":"+18015556789"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"call.ended"}
 type CallEndedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3178,6 +3178,9 @@ type CallEndedEvent struct {
 		To *string `json:"to,omitempty"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -3191,7 +3194,7 @@ type CallEndedEventDataStatus string
 // CallEndedEventType The type of the event. Always `call.ended` for this event.
 type CallEndedEventType string
 
-// CallFlowEventCreatedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"call":{"contact":{"email":null,"first_name":null,"id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":null,"metadata":{},"phone_number":"+15555550199"},"from":"+15555550199","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2026-09-26T17:03:41Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","to":"+15555550100"},"call_flow":{"id":"cf_01jjnn7s0zfx5tdcsxjfy93et2","version":3},"inputs":{"menu":{"digits":"1","option":"callback","speech":null}},"metadata":{"priority":1,"queue":"sales"},"name":"callback_requested"},"timestamp":"2024-10-21T23:29:41Z","type":"call_flow_event.created"}
+// CallFlowEventCreatedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"call":{"contact":{"email":null,"first_name":null,"id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":null,"metadata":{},"phone_number":"+15555550199"},"from":"+15555550199","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2026-09-26T17:03:41Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","to":"+15555550100"},"call_flow":{"id":"cf_01jjnn7s0zfx5tdcsxjfy93et2","version":3},"inputs":{"menu":{"digits":"1","option":"callback","speech":null}},"metadata":{"priority":1,"queue":"sales"},"name":"callback_requested"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"call_flow_event.created"}
 type CallFlowEventCreatedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3249,6 +3252,9 @@ type CallFlowEventCreatedEvent struct {
 		Name string `json:"name"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -3273,7 +3279,7 @@ type CallFlowEventCreatedEvent_Data_Metadata_AdditionalProperties struct {
 // CallFlowEventCreatedEventType The type of the event. Always `call_flow_event.created` for this event.
 type CallFlowEventCreatedEventType string
 
-// CallerIdNameApprovedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"approved"},"timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.approved"}
+// CallerIdNameApprovedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"approved"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.approved"}
 type CallerIdNameApprovedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3290,6 +3296,9 @@ type CallerIdNameApprovedEvent struct {
 		Status CallerIdNameApprovedEventDataStatus `json:"status"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -3303,7 +3312,7 @@ type CallerIdNameApprovedEventDataStatus string
 // CallerIdNameApprovedEventType The type of the event. Always `caller_id_name.approved` for this event.
 type CallerIdNameApprovedEventType string
 
-// CallerIdNameRejectedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"rejected"},"timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.rejected"}
+// CallerIdNameRejectedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"rejected"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.rejected"}
 type CallerIdNameRejectedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3320,6 +3329,9 @@ type CallerIdNameRejectedEvent struct {
 		Status CallerIdNameRejectedEventDataStatus `json:"status"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -3333,7 +3345,7 @@ type CallerIdNameRejectedEventDataStatus string
 // CallerIdNameRejectedEventType The type of the event. Always `caller_id_name.rejected` for this event.
 type CallerIdNameRejectedEventType string
 
-// CallerIdNameSubmittedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"in_review"},"timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.submitted"}
+// CallerIdNameSubmittedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"display_name":"Acme Corp","id":"cin_01jsjwe4d9fx3tpymgtg958d9w","status":"in_review"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"caller_id_name.submitted"}
 type CallerIdNameSubmittedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3349,6 +3361,9 @@ type CallerIdNameSubmittedEvent struct {
 		// Status The registration status. Always `in_review` for this event.
 		Status CallerIdNameSubmittedEventDataStatus `json:"status"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -3442,7 +3457,7 @@ type CampaignUseCases string
 // - `high` - The campaign will be allowed to send up to 200k SMS segments to T-Mobile customers each day, depending on the trust score assigned by The Campaign Registry. Your project will be charged for the setup fee for a high volume number upon receipt of the API request, and phone numbers will be charged as high volume numbers going forward.
 type CampaignVolume string
 
-// CampaignApprovedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"account_id":"acct_01japd271aeatb7txrzr2xj8sg","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","status":"active"},"timestamp":"2024-10-21T23:29:41Z","type":"campaign.approved"}
+// CampaignApprovedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"account_id":"acct_01japd271aeatb7txrzr2xj8sg","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","status":"active"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"campaign.approved"}
 type CampaignApprovedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3458,6 +3473,9 @@ type CampaignApprovedEvent struct {
 		// Status The status of the campaign. Will always be `active` for this event.
 		Status CampaignApprovedEventDataStatus `json:"status"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -3488,7 +3506,7 @@ type CampaignParams struct {
 	union json.RawMessage
 }
 
-// CampaignRejectedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"feedback":[{"field":"sample_messages","message":"Sample messages need to identify the sender.","outcome":"changes_needed","suggested_value":null}],"id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","status":"rejected"},"timestamp":"2024-10-21T23:29:41Z","type":"campaign.rejected"}
+// CampaignRejectedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"feedback":[{"field":"sample_messages","message":"Sample messages need to identify the sender.","outcome":"changes_needed","suggested_value":null}],"id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","status":"rejected"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"campaign.rejected"}
 type CampaignRejectedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3517,6 +3535,9 @@ type CampaignRejectedEvent struct {
 		Status CampaignRejectedEventDataStatus `json:"status"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -3533,7 +3554,7 @@ type CampaignRejectedEventDataStatus string
 // CampaignRejectedEventType The type of the event. Always `campaign.rejected` for this event.
 type CampaignRejectedEventType string
 
-// CampaignSubmittedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","status":"in_review"},"timestamp":"2024-10-21T23:29:41Z","type":"campaign.submitted"}
+// CampaignSubmittedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","status":"in_review"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"campaign.submitted"}
 type CampaignSubmittedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3546,6 +3567,9 @@ type CampaignSubmittedEvent struct {
 		// Status The public campaign status. Always `in_review` for this event.
 		Status CampaignSubmittedEventDataStatus `json:"status"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -3627,7 +3651,7 @@ type CampaignUpdateParamsUseCases string
 // - `high` - The campaign will be allowed to send up to 200k SMS segments to T-Mobile customers each day, depending on the trust score assigned by The Campaign Registry. Your project will be charged for the setup fee for a high volume number upon receipt of the API request, and phone numbers will be charged as high volume numbers going forward.
 type CampaignUpdateParamsVolume string
 
-// CampaignWarningEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"feedback":[{"field":"sample_messages","message":"Sample messages need to identify the sender.","outcome":"warning","suggested_value":null}],"id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","status":"in_review"},"timestamp":"2024-10-21T23:29:41Z","type":"campaign.warning"}
+// CampaignWarningEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"feedback":[{"field":"sample_messages","message":"Sample messages need to identify the sender.","outcome":"warning","suggested_value":null}],"id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","status":"in_review"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"campaign.warning"}
 type CampaignWarningEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3655,6 +3679,9 @@ type CampaignWarningEvent struct {
 		// Status The public campaign status. Always `in_review` for this event.
 		Status CampaignWarningEventDataStatus `json:"status"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -3713,7 +3740,7 @@ type ContactList struct {
 	Pagination Pagination `json:"pagination"`
 }
 
-// ContactOptedInEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"ctc_01ja88cboqffhswjx8zbak3ykk"},"timestamp":"2024-10-21T23:29:41Z","type":"contact.opted_in"}
+// ContactOptedInEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"ctc_01ja88cboqffhswjx8zbak3ykk"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"contact.opted_in"}
 type ContactOptedInEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3723,6 +3750,9 @@ type ContactOptedInEvent struct {
 		// Id The unique identifier for the contact
 		Id string `json:"id"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -3734,7 +3764,7 @@ type ContactOptedInEvent struct {
 // ContactOptedInEventType The type of the event. Always `contact.opted_in` for this event.
 type ContactOptedInEventType string
 
-// ContactOptedOutEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"ctc_01ja88cboqffhswjx8zbak3ykk"},"timestamp":"2024-10-21T23:29:41Z","type":"contact.opted_out"}
+// ContactOptedOutEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"ctc_01ja88cboqffhswjx8zbak3ykk"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"contact.opted_out"}
 type ContactOptedOutEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3744,6 +3774,9 @@ type ContactOptedOutEvent struct {
 		// Id The unique identifier for the contact
 		Id string `json:"id"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -3798,7 +3831,7 @@ type Conversation struct {
 	PhoneNumber *ConversationPhoneNumber `json:"phone_number,omitempty"`
 }
 
-// ConversationCreatedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":null,"id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"timestamp":"2024-10-21T23:29:41Z","type":"conversation.created"}
+// ConversationCreatedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":null,"id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"conversation.created"}
 type ConversationCreatedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3818,6 +3851,9 @@ type ConversationCreatedEvent struct {
 		// Example: {"caller_id_name_id":"cin_01jsjwe4d9fx3tpymgtg958d9w","campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"}
 		PhoneNumber PhoneNumber `json:"phone_number"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -3907,7 +3943,7 @@ type ExternalCampaignParams struct {
 	TcrId string `json:"tcr_id"`
 }
 
-// LinkFollowedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"lnk_01kedctzhxexdbr5xf2bht5q84","message":{"attachments":[],"blast_id":null,"body":"You have a new receipt from DT Precision Auto: https://yoursite.com/something?param=true","conversation":{"contact":{"email":null,"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{},"phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-21T23:29:40Z","failure_reason":null,"id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{},"status":"delivered"},"message_id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","url":"https://yoursite.com/something?param=true"},"timestamp":"2024-10-21T23:29:41Z","type":"link.followed"}
+// LinkFollowedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"lnk_01kedctzhxexdbr5xf2bht5q84","message":{"attachments":[],"blast_id":null,"body":"You have a new receipt from DT Precision Auto: https://yoursite.com/something?param=true","conversation":{"contact":{"email":null,"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{},"phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-21T23:29:40Z","failure_reason":null,"id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{},"status":"delivered"},"message_id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","url":"https://yoursite.com/something?param=true"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"link.followed"}
 type LinkFollowedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -3927,6 +3963,9 @@ type LinkFollowedEvent struct {
 		// Url The original URL that was shortened
 		Url string `json:"url"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -3974,7 +4013,7 @@ type Message struct {
 // MessageStatus The current status of the message.
 type MessageStatus string
 
-// MessageDeliveredEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[{"id":"att_01jjnn75vgepj8bnnttfw1st5s","type":"image","url":"https://toretto.family/skyline.jpg"}],"blast_id":null,"body":"Dude, I almost had you!","conversation":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-21T23:29:40Z","delivered_at":"2024-10-21T23:29:42Z","failure_reason":null,"id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"order_id":"12345"},"status":"delivered"},"timestamp":"2024-10-21T23:29:41Z","type":"message.delivered"}
+// MessageDeliveredEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[{"id":"att_01jjnn75vgepj8bnnttfw1st5s","type":"image","url":"https://toretto.family/skyline.jpg"}],"blast_id":null,"body":"Dude, I almost had you!","conversation":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-21T23:29:40Z","delivered_at":"2024-10-21T23:29:42Z","failure_reason":null,"id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"order_id":"12345"},"status":"delivered"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"message.delivered"}
 type MessageDeliveredEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -4034,6 +4073,9 @@ type MessageDeliveredEvent struct {
 		Status MessageDeliveredEventDataStatus `json:"status"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -4050,7 +4092,7 @@ type MessageDeliveredEventDataStatus string
 // MessageDeliveredEventType The type of the event. Always `message.delivered` for this event.
 type MessageDeliveredEventType string
 
-// MessageFailedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[],"blast_id":null,"body":"Dude, I almost had you!","conversation":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-21T23:29:40Z","failed_at":"2024-10-21T23:29:42Z","failure_reason":"carrier_error","id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"order_id":"12345"},"status":"failed"},"timestamp":"2024-10-21T23:29:41Z","type":"message.failed"}
+// MessageFailedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[],"blast_id":null,"body":"Dude, I almost had you!","conversation":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-21T23:29:40Z","failed_at":"2024-10-21T23:29:42Z","failure_reason":"carrier_error","id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"order_id":"12345"},"status":"failed"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"message.failed"}
 type MessageFailedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -4109,6 +4151,9 @@ type MessageFailedEvent struct {
 		// Status The message status represented by this event
 		Status MessageFailedEventDataStatus `json:"status"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -4199,7 +4244,7 @@ type MessageParams1 struct {
 	To string `json:"to"`
 }
 
-// MessageReceivedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[{"id":"att_01jav8z6x1j4m1b3w8v2jz7j3r","type":"image","url":"https://toretto.family/image.jpg"}],"blast_id":null,"body":"I don't have friends, I got family.","conversation":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-22T23:32:49Z","failure_reason":null,"id":"msg_01jav96823f9x9054d6gyzpp16","metadata":{"order_id":"12345"},"received_at":"2024-10-22T23:32:49Z","status":"received"},"timestamp":"2024-10-21T23:29:41Z","type":"message.received"}
+// MessageReceivedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[{"id":"att_01jav8z6x1j4m1b3w8v2jz7j3r","type":"image","url":"https://toretto.family/image.jpg"}],"blast_id":null,"body":"I don't have friends, I got family.","conversation":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-22T23:32:49Z","failure_reason":null,"id":"msg_01jav96823f9x9054d6gyzpp16","metadata":{"order_id":"12345"},"received_at":"2024-10-22T23:32:49Z","status":"received"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"message.received"}
 type MessageReceivedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -4259,6 +4304,9 @@ type MessageReceivedEvent struct {
 		Status MessageReceivedEventDataStatus `json:"status"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -4275,7 +4323,7 @@ type MessageReceivedEventDataStatus string
 // MessageReceivedEventType The type of the event. Always `message.received` for this event.
 type MessageReceivedEventType string
 
-// MessageSentEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[{"id":"att_01jjnn75vgepj8bnnttfw1st5s","type":"image","url":"https://toretto.family/skyline.jpg"}],"blast_id":null,"body":"Dude, I almost had you!","conversation":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-21T23:29:40Z","failure_reason":null,"id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"order_id":"12345"},"sent_at":"2024-10-21T23:29:41Z","status":"sent"},"timestamp":"2024-10-21T23:29:41Z","type":"message.sent"}
+// MessageSentEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[{"id":"att_01jjnn75vgepj8bnnttfw1st5s","type":"image","url":"https://toretto.family/skyline.jpg"}],"blast_id":null,"body":"Dude, I almost had you!","conversation":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-21T23:29:40Z","failure_reason":null,"id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","metadata":{"order_id":"12345"},"sent_at":"2024-10-21T23:29:41Z","status":"sent"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"message.sent"}
 type MessageSentEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -4335,6 +4383,9 @@ type MessageSentEvent struct {
 		Status MessageSentEventDataStatus `json:"status"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -4365,7 +4416,7 @@ type MessageSettingsParamsLinkShortening string
 // Metadata Set of key-value pairs that will be stored with the object.
 type Metadata map[string]string
 
-// NumberImportFailedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"failure_reason":"The account number does not match the losing carrier's records.","id":"pnir_01jjnn7s0zfx5tdcsxjfy93et2","phone_numbers":["+18015551234"]},"timestamp":"2024-10-21T23:29:41Z","type":"number_import.failed"}
+// NumberImportFailedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"failure_reason":"The account number does not match the losing carrier's records.","id":"pnir_01jjnn7s0zfx5tdcsxjfy93et2","phone_numbers":["+18015551234"]},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"number_import.failed"}
 type NumberImportFailedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -4381,6 +4432,9 @@ type NumberImportFailedEvent struct {
 		// PhoneNumbers The E.164 phone numbers in the import request
 		PhoneNumbers []string `json:"phone_numbers"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -4644,7 +4698,7 @@ type PhoneNumber struct {
 // PhoneNumberType Whether the phone number is alphanumeric, local, short code, or toll-free
 type PhoneNumberType string
 
-// PhoneNumberAttachedToCampaignEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"},"timestamp":"2024-10-21T23:29:41Z","type":"phone_number.attached_to_campaign"}
+// PhoneNumberAttachedToCampaignEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"campaign":{"attachment_status":"attached","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"phone_number.attached_to_campaign"}
 type PhoneNumberAttachedToCampaignEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -4674,6 +4728,9 @@ type PhoneNumberAttachedToCampaignEvent struct {
 		Type PhoneNumberAttachedToCampaignEventDataType `json:"type"`
 	} `json:"data"`
 
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
 
@@ -4701,7 +4758,7 @@ type PhoneNumberCampaign struct {
 // PhoneNumberCampaignAttachmentStatus The current campaign attachment status for this phone number.
 type PhoneNumberCampaignAttachmentStatus string
 
-// PhoneNumberImportedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"campaign":{"attachment_status":"attachment_pending","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"},"timestamp":"2024-10-21T23:29:41Z","type":"phone_number.imported"}
+// PhoneNumberImportedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"campaign":{"attachment_status":"attachment_pending","id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2"},"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-1234","number":"+18015551234","type":"local"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"phone_number.imported"}
 type PhoneNumberImportedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -4730,6 +4787,9 @@ type PhoneNumberImportedEvent struct {
 		// Type Whether the phone number is alphanumeric, local, short code, or toll-free
 		Type PhoneNumberImportedEventDataType `json:"type"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -4874,7 +4934,7 @@ type Recording struct {
 // RecordingCallStatus The status of the call
 type RecordingCallStatus string
 
-// RecordingCompletedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"call":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"duration":184,"from":"+18015551234","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2025-03-31T21:01:37Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","status":"completed","to":"+18015556789"},"duration":124,"id":"rec_01kfyc9dgdec1avkgs7tng8htg"},"timestamp":"2024-10-21T23:29:41Z","type":"recording.completed"}
+// RecordingCompletedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"call":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"duration":184,"from":"+18015551234","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2025-03-31T21:01:37Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","status":"completed","to":"+18015556789"},"duration":124,"id":"rec_01kfyc9dgdec1avkgs7tng8htg"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"recording.completed"}
 type RecordingCompletedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -4916,6 +4976,9 @@ type RecordingCompletedEvent struct {
 		// Id The unique identifier for the recording
 		Id string `json:"id"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
@@ -5379,7 +5442,7 @@ type VerificationParams struct {
 	PhoneNumber string `json:"phone_number"`
 }
 
-// VoicemailReceivedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"call":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"duration":184,"from":"+18015551234","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2025-03-31T21:01:37Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","status":"completed","to":"+18015556789"},"duration":124,"id":"vml_01kfycac7rery81axwmpzcgpp8","recording_id":"rec_01kfyc9dgdec1avkgs7tng8htg"},"timestamp":"2024-10-21T23:29:41Z","type":"voicemail.received"}
+// VoicemailReceivedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"call":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"duration":184,"from":"+18015551234","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2025-03-31T21:01:37Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","status":"completed","to":"+18015556789"},"duration":124,"id":"vml_01kfycac7rery81axwmpzcgpp8","recording_id":"rec_01kfyc9dgdec1avkgs7tng8htg"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"voicemail.received"}
 type VoicemailReceivedEvent struct {
 	// AccountId The ID of the account in which this event occurred
 	AccountId string `json:"account_id"`
@@ -5424,6 +5487,9 @@ type VoicemailReceivedEvent struct {
 		// RecordingId The unique identifier for the recording
 		RecordingId string `json:"recording_id"`
 	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
 
 	// Timestamp The timestamp when this event occurred, in ISO8601 format
 	Timestamp time.Time `json:"timestamp"`
