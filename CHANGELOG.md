@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.10.0, 2026-12-21
+
+- Breaking: added `CreateVoiceHandler`, `CreateVoiceHandlerWithBody`, `GetVoiceHandler`, `UpdateVoiceHandler`, `UpdateVoiceHandlerWithBody` and `RotateVoiceHandlerSecret` to `ClientInterface`, and the six matching `WithResponse` methods to `ClientWithResponsesInterface`. Custom types or mocks that implement these interfaces must add the new methods. Code that only uses `Client` and `ClientWithResponses` needs no change.
+- Added the voice handler operations on `Client` and `ClientWithResponses`: `POST /voice_handlers` (`CreateVoiceHandler`), `GET /voice_handlers/{id}` (`GetVoiceHandler`), `PATCH /voice_handlers/{id}` (`UpdateVoiceHandler`) and `POST /voice_handlers/{id}/rotate_secret` (`RotateVoiceHandlerSecret`), each with a `WithResponse` variant and a `WithBody` variant where the request has a body.
+- Added the request builders `NewCreateVoiceHandlerRequest`, `NewCreateVoiceHandlerRequestWithBody`, `NewGetVoiceHandlerRequest`, `NewUpdateVoiceHandlerRequest`, `NewUpdateVoiceHandlerRequestWithBody` and `NewRotateVoiceHandlerSecretRequest`, the parsers `ParseCreateVoiceHandlerResponse`, `ParseGetVoiceHandlerResponse`, `ParseUpdateVoiceHandlerResponse` and `ParseRotateVoiceHandlerSecretResponse`, and the response types `CreateVoiceHandlerResponse`, `GetVoiceHandlerResponse`, `UpdateVoiceHandlerResponse` and `RotateVoiceHandlerSecretResponse`.
+- Added the models `VoiceHandler` (`Id`, `Url`, `Method`, `FallbackUrl`, `SigningSecret`), `VoiceHandlerParams`, `VoiceHandlerUpdateParams` and the aliases `CreateVoiceHandlerJSONRequestBody` and `UpdateVoiceHandlerJSONRequestBody`. `SigningSecret` is only returned at creation and rotation.
+- Added the method enums `VoiceHandlerMethod`, `VoiceHandlerParamsMethod` and `VoiceHandlerUpdateParamsMethod` with the values `get` and `post` and a `Valid` method each.
+- Added `PhoneNumber.VoiceHandlerId` and `PhoneNumberUpdateParams.VoiceHandlerId` (`*string`, JSON `voice_handler_id`). Setting it on an update routes calls to the handler, and null disconnects it.
+
 ## v0.9.1, 2026-12-13
 
 - Added the `Id` field (`string`, JSON `id`) to every webhook event type: `CallEndedEvent`, `CallFlowEventCreatedEvent`, `CallerIdNameSubmittedEvent`, `CallerIdNameApprovedEvent`, `CallerIdNameRejectedEvent`, `CampaignSubmittedEvent`, `CampaignApprovedEvent`, `CampaignRejectedEvent`, `CampaignWarningEvent`, `ContactOptedInEvent`, `ContactOptedOutEvent`, `ConversationCreatedEvent`, `LinkFollowedEvent`, `MessageSentEvent`, `MessageDeliveredEvent`, `MessageFailedEvent`, `MessageReceivedEvent`, `NumberImportFailedEvent`, `PhoneNumberAttachedToCampaignEvent`, `PhoneNumberImportedEvent`, `RecordingCompletedEvent` and `VoicemailReceivedEvent`.

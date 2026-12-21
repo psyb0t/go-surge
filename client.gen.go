@@ -2676,6 +2676,60 @@ func (e VerificationCheckResult) Valid() bool {
 	}
 }
 
+// Defines values for VoiceHandlerMethod.
+const (
+	VoiceHandlerMethodGet  VoiceHandlerMethod = "get"
+	VoiceHandlerMethodPost VoiceHandlerMethod = "post"
+)
+
+// Valid indicates whether the value is a known member of the VoiceHandlerMethod enum.
+func (e VoiceHandlerMethod) Valid() bool {
+	switch e {
+	case VoiceHandlerMethodGet:
+		return true
+	case VoiceHandlerMethodPost:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceHandlerParamsMethod.
+const (
+	VoiceHandlerParamsMethodGet  VoiceHandlerParamsMethod = "get"
+	VoiceHandlerParamsMethodPost VoiceHandlerParamsMethod = "post"
+)
+
+// Valid indicates whether the value is a known member of the VoiceHandlerParamsMethod enum.
+func (e VoiceHandlerParamsMethod) Valid() bool {
+	switch e {
+	case VoiceHandlerParamsMethodGet:
+		return true
+	case VoiceHandlerParamsMethodPost:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoiceHandlerUpdateParamsMethod.
+const (
+	VoiceHandlerUpdateParamsMethodGet  VoiceHandlerUpdateParamsMethod = "get"
+	VoiceHandlerUpdateParamsMethodPost VoiceHandlerUpdateParamsMethod = "post"
+)
+
+// Valid indicates whether the value is a known member of the VoiceHandlerUpdateParamsMethod enum.
+func (e VoiceHandlerUpdateParamsMethod) Valid() bool {
+	switch e {
+	case VoiceHandlerUpdateParamsMethodGet:
+		return true
+	case VoiceHandlerUpdateParamsMethodPost:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for VoicemailReceivedEventDataCallStatus.
 const (
 	VoicemailReceivedEventDataCallStatusBlocked    VoicemailReceivedEventDataCallStatus = "blocked"
@@ -4693,6 +4747,9 @@ type PhoneNumber struct {
 
 	// Type Whether the phone number is alphanumeric, local, short code, or toll-free
 	Type PhoneNumberType `json:"type"`
+
+	// VoiceHandlerId Voice Handler ID in this project. Assignment replaces the current route. Set to null to disconnect the handler. Calls are rejected until execution is enabled.
+	VoiceHandlerId *string `json:"voice_handler_id,omitempty"`
 }
 
 // PhoneNumberType Whether the phone number is alphanumeric, local, short code, or toll-free
@@ -4898,6 +4955,9 @@ type PhoneNumberUpdateParams struct {
 	//
 	// Example: Letty's Main Line
 	Name *string `json:"name,omitempty"`
+
+	// VoiceHandlerId Voice Handler ID in this project. Assignment replaces the current route. Set to null to disconnect the handler. Calls are rejected until execution is enabled.
+	VoiceHandlerId *string `json:"voice_handler_id,omitempty"`
 }
 
 // Recording A call recording
@@ -5442,6 +5502,57 @@ type VerificationParams struct {
 	PhoneNumber string `json:"phone_number"`
 }
 
+// VoiceHandler defines model for VoiceHandler.
+type VoiceHandler struct {
+	// FallbackUrl Optional HTTPS fallback. Set to null to clear.
+	FallbackUrl *string `json:"fallback_url"`
+
+	// Id Project-owned Voice Handler ID.
+	Id string `json:"id"`
+
+	// Method HTTP method. Defaults to post.
+	Method VoiceHandlerMethod `json:"method"`
+
+	// SigningSecret Only returned at creation and rotation. Store it securely.
+	SigningSecret *string `json:"signing_secret,omitempty"`
+
+	// Url Public HTTPS URL that returns SuXML instructions.
+	Url string `json:"url"`
+}
+
+// VoiceHandlerMethod HTTP method. Defaults to post.
+type VoiceHandlerMethod string
+
+// VoiceHandlerParams defines model for VoiceHandlerParams.
+type VoiceHandlerParams struct {
+	// FallbackUrl Optional HTTPS fallback. Set to null to clear.
+	FallbackUrl *string `json:"fallback_url,omitempty"`
+
+	// Method HTTP method. Defaults to post.
+	Method *VoiceHandlerParamsMethod `json:"method,omitempty"`
+
+	// Url Public HTTPS URL that returns SuXML instructions.
+	Url string `json:"url"`
+}
+
+// VoiceHandlerParamsMethod HTTP method. Defaults to post.
+type VoiceHandlerParamsMethod string
+
+// VoiceHandlerUpdateParams defines model for VoiceHandlerUpdateParams.
+type VoiceHandlerUpdateParams struct {
+	// FallbackUrl Optional HTTPS fallback. Set to null to clear.
+	FallbackUrl *string `json:"fallback_url,omitempty"`
+
+	// Method HTTP method. Defaults to post.
+	Method *VoiceHandlerUpdateParamsMethod `json:"method,omitempty"`
+
+	// Url Public HTTPS URL that returns SuXML instructions.
+	Url *string `json:"url,omitempty"`
+}
+
+// VoiceHandlerUpdateParamsMethod HTTP method. Defaults to post.
+type VoiceHandlerUpdateParamsMethod string
+
 // VoicemailReceivedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"call":{"contact":{"email":"dom@toretto.family","first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","metadata":{"car":"1970 Dodge Charger R/T"},"phone_number":"+18015551234"},"duration":184,"from":"+18015551234","id":"call_01jjnn7s0zfx5tdcsxjfy93et2","initiated_at":"2025-03-31T21:01:37Z","phone_number_id":"pn_01jsjwe4d9fx3tpymgtg958d9w","status":"completed","to":"+18015556789"},"duration":124,"id":"vml_01kfycac7rery81axwmpzcgpp8","recording_id":"rec_01kfyc9dgdec1avkgs7tng8htg"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"voicemail.received"}
 type VoicemailReceivedEvent struct {
 	// AccountId The ID of the account in which this event occurred
@@ -5652,6 +5763,12 @@ type CreateTokenJSONRequestBody = TokenParams
 
 // CheckVerificationJSONRequestBody defines body for CheckVerification for application/json ContentType.
 type CheckVerificationJSONRequestBody = VerificationCheckParams
+
+// CreateVoiceHandlerJSONRequestBody defines body for CreateVoiceHandler for application/json ContentType.
+type CreateVoiceHandlerJSONRequestBody = VoiceHandlerParams
+
+// UpdateVoiceHandlerJSONRequestBody defines body for UpdateVoiceHandler for application/json ContentType.
+type UpdateVoiceHandlerJSONRequestBody = VoiceHandlerUpdateParams
 
 // CallEndedJSONRequestBody defines body for CallEnded for application/json ContentType.
 type CallEndedJSONRequestBody = CallEndedEvent
@@ -7108,6 +7225,56 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /verifications/{id}/checks (the `CheckVerification` operationId).
 	CheckVerification(ctx context.Context, id string, body CheckVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateVoiceHandlerWithBody Create a Voice Handler
+	//
+	// Create a reusable handler in the authenticated project. Save the signing secret now.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /voice_handlers (the `CreateVoiceHandler` operationId).
+	CreateVoiceHandlerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateVoiceHandler Create a Voice Handler
+	//
+	// Create a reusable handler in the authenticated project. Save the signing secret now.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /voice_handlers (the `CreateVoiceHandler` operationId).
+	CreateVoiceHandler(ctx context.Context, body CreateVoiceHandlerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVoiceHandler Retrieve a Voice Handler
+	//
+	// Retrieve the configuration without the signing secret.
+	//
+	// Corresponds with GET /voice_handlers/{id} (the `GetVoiceHandler` operationId).
+	GetVoiceHandler(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateVoiceHandlerWithBody Update a Voice Handler
+	//
+	// Change the endpoint for every assigned number without rotating the secret.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /voice_handlers/{id} (the `UpdateVoiceHandler` operationId).
+	UpdateVoiceHandlerWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateVoiceHandler Update a Voice Handler
+	//
+	// Change the endpoint for every assigned number without rotating the secret.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /voice_handlers/{id} (the `UpdateVoiceHandler` operationId).
+	UpdateVoiceHandler(ctx context.Context, id string, body UpdateVoiceHandlerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RotateVoiceHandlerSecret Rotate a Voice Handler signing secret
+	//
+	// Replace the signing secret immediately for all numbers assigned to this handler.
+	//
+	// Corresponds with POST /voice_handlers/{id}/rotate_secret (the `RotateVoiceHandlerSecret` operationId).
+	RotateVoiceHandlerSecret(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // ListAccounts List accounts
@@ -8448,6 +8615,116 @@ func (c *Client) CheckVerificationWithBody(ctx context.Context, id string, conte
 // Corresponds with POST /verifications/{id}/checks (the `CheckVerification` operationId).
 func (c *Client) CheckVerification(ctx context.Context, id string, body CheckVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCheckVerificationRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVoiceHandlerWithBody Create a Voice Handler
+//
+// Create a reusable handler in the authenticated project. Save the signing secret now.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /voice_handlers (the `CreateVoiceHandler` operationId).
+func (c *Client) CreateVoiceHandlerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVoiceHandlerRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateVoiceHandler Create a Voice Handler
+//
+// Create a reusable handler in the authenticated project. Save the signing secret now.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /voice_handlers (the `CreateVoiceHandler` operationId).
+func (c *Client) CreateVoiceHandler(ctx context.Context, body CreateVoiceHandlerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateVoiceHandlerRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetVoiceHandler Retrieve a Voice Handler
+//
+// Retrieve the configuration without the signing secret.
+//
+// Corresponds with GET /voice_handlers/{id} (the `GetVoiceHandler` operationId).
+func (c *Client) GetVoiceHandler(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVoiceHandlerRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateVoiceHandlerWithBody Update a Voice Handler
+//
+// Change the endpoint for every assigned number without rotating the secret.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /voice_handlers/{id} (the `UpdateVoiceHandler` operationId).
+func (c *Client) UpdateVoiceHandlerWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVoiceHandlerRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateVoiceHandler Update a Voice Handler
+//
+// Change the endpoint for every assigned number without rotating the secret.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /voice_handlers/{id} (the `UpdateVoiceHandler` operationId).
+func (c *Client) UpdateVoiceHandler(ctx context.Context, id string, body UpdateVoiceHandlerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateVoiceHandlerRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RotateVoiceHandlerSecret Rotate a Voice Handler signing secret
+//
+// Replace the signing secret immediately for all numbers assigned to this handler.
+//
+// Corresponds with POST /voice_handlers/{id}/rotate_secret (the `RotateVoiceHandlerSecret` operationId).
+func (c *Client) RotateVoiceHandlerSecret(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRotateVoiceHandlerSecretRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -10934,6 +11211,161 @@ func NewCheckVerificationRequestWithBody(server string, id string, contentType s
 	return req, nil
 }
 
+// NewCreateVoiceHandlerRequest calls the generic CreateVoiceHandler builder with application/json body
+func NewCreateVoiceHandlerRequest(server string, body CreateVoiceHandlerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateVoiceHandlerRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewCreateVoiceHandlerRequestWithBody constructs an http.Request for the CreateVoiceHandler method, with any body, and a specified content type
+func NewCreateVoiceHandlerRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/voice_handlers")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetVoiceHandlerRequest constructs an http.Request for the GetVoiceHandler method
+func NewGetVoiceHandlerRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/voice_handlers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewUpdateVoiceHandlerRequest calls the generic UpdateVoiceHandler builder with application/json body
+func NewUpdateVoiceHandlerRequest(server string, id string, body UpdateVoiceHandlerJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateVoiceHandlerRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewUpdateVoiceHandlerRequestWithBody constructs an http.Request for the UpdateVoiceHandler method, with any body, and a specified content type
+func NewUpdateVoiceHandlerRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/voice_handlers/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRotateVoiceHandlerSecretRequest constructs an http.Request for the RotateVoiceHandlerSecret method
+func NewRotateVoiceHandlerSecretRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/voice_handlers/%s/rotate_secret", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -11685,6 +12117,60 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /verifications/{id}/checks (the `CheckVerification` operationId).
 	CheckVerificationWithResponse(ctx context.Context, id string, body CheckVerificationJSONRequestBody, reqEditors ...RequestEditorFn) (*CheckVerificationResponse, error)
+
+	// CreateVoiceHandlerWithBodyWithResponse Create a Voice Handler
+	//
+	// Create a reusable handler in the authenticated project. Save the signing secret now.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /voice_handlers (the `CreateVoiceHandler` operationId).
+	CreateVoiceHandlerWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVoiceHandlerResponse, error)
+
+	// CreateVoiceHandlerWithResponse Create a Voice Handler
+	//
+	// Create a reusable handler in the authenticated project. Save the signing secret now.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /voice_handlers (the `CreateVoiceHandler` operationId).
+	CreateVoiceHandlerWithResponse(ctx context.Context, body CreateVoiceHandlerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVoiceHandlerResponse, error)
+
+	// GetVoiceHandlerWithResponse Retrieve a Voice Handler
+	//
+	// Retrieve the configuration without the signing secret.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /voice_handlers/{id} (the `GetVoiceHandler` operationId).
+	GetVoiceHandlerWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetVoiceHandlerResponse, error)
+
+	// UpdateVoiceHandlerWithBodyWithResponse Update a Voice Handler
+	//
+	// Change the endpoint for every assigned number without rotating the secret.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /voice_handlers/{id} (the `UpdateVoiceHandler` operationId).
+	UpdateVoiceHandlerWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVoiceHandlerResponse, error)
+
+	// UpdateVoiceHandlerWithResponse Update a Voice Handler
+	//
+	// Change the endpoint for every assigned number without rotating the secret.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /voice_handlers/{id} (the `UpdateVoiceHandler` operationId).
+	UpdateVoiceHandlerWithResponse(ctx context.Context, id string, body UpdateVoiceHandlerJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVoiceHandlerResponse, error)
+
+	// RotateVoiceHandlerSecretWithResponse Rotate a Voice Handler signing secret
+	//
+	// Replace the signing secret immediately for all numbers assigned to this handler.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /voice_handlers/{id}/rotate_secret (the `RotateVoiceHandlerSecret` operationId).
+	RotateVoiceHandlerSecretWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RotateVoiceHandlerSecretResponse, error)
 }
 
 type ListAccountsResponse struct {
@@ -14143,6 +14629,198 @@ func (r CheckVerificationResponse) ContentType() string {
 	return ""
 }
 
+type CreateVoiceHandlerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *VoiceHandler
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateVoiceHandlerResponse) GetJSON201() *VoiceHandler {
+	return r.JSON201
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r CreateVoiceHandlerResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateVoiceHandlerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateVoiceHandlerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateVoiceHandlerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateVoiceHandlerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetVoiceHandlerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VoiceHandler
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetVoiceHandlerResponse) GetJSON200() *VoiceHandler {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r GetVoiceHandlerResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r GetVoiceHandlerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVoiceHandlerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVoiceHandlerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVoiceHandlerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateVoiceHandlerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VoiceHandler
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateVoiceHandlerResponse) GetJSON200() *VoiceHandler {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r UpdateVoiceHandlerResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateVoiceHandlerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateVoiceHandlerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateVoiceHandlerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateVoiceHandlerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RotateVoiceHandlerSecretResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *VoiceHandler
+	// JSONDefault the response for an HTTP default `application/json` response
+	JSONDefault *ErrorResponse
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RotateVoiceHandlerSecretResponse) GetJSON200() *VoiceHandler {
+	return r.JSON200
+}
+
+// GetJSONDefault returns the response for an HTTP default `application/json` response
+func (r RotateVoiceHandlerSecretResponse) GetJSONDefault() *ErrorResponse {
+	return r.JSONDefault
+}
+
+// GetBody returns the raw response body bytes
+func (r RotateVoiceHandlerSecretResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RotateVoiceHandlerSecretResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RotateVoiceHandlerSecretResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RotateVoiceHandlerSecretResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 // ListAccountsWithResponse List accounts
 //
 // List all accounts with cursor-based pagination.
@@ -15269,6 +15947,96 @@ func (c *ClientWithResponses) CheckVerificationWithResponse(ctx context.Context,
 		return nil, err
 	}
 	return ParseCheckVerificationResponse(rsp)
+}
+
+// CreateVoiceHandlerWithBodyWithResponse Create a Voice Handler
+//
+// Create a reusable handler in the authenticated project. Save the signing secret now.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /voice_handlers (the `CreateVoiceHandler` operationId).
+func (c *ClientWithResponses) CreateVoiceHandlerWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateVoiceHandlerResponse, error) {
+	rsp, err := c.CreateVoiceHandlerWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateVoiceHandlerResponse(rsp)
+}
+
+// CreateVoiceHandlerWithResponse Create a Voice Handler
+//
+// Create a reusable handler in the authenticated project. Save the signing secret now.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /voice_handlers (the `CreateVoiceHandler` operationId).
+func (c *ClientWithResponses) CreateVoiceHandlerWithResponse(ctx context.Context, body CreateVoiceHandlerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateVoiceHandlerResponse, error) {
+	rsp, err := c.CreateVoiceHandler(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateVoiceHandlerResponse(rsp)
+}
+
+// GetVoiceHandlerWithResponse Retrieve a Voice Handler
+//
+// Retrieve the configuration without the signing secret.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /voice_handlers/{id} (the `GetVoiceHandler` operationId).
+func (c *ClientWithResponses) GetVoiceHandlerWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetVoiceHandlerResponse, error) {
+	rsp, err := c.GetVoiceHandler(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVoiceHandlerResponse(rsp)
+}
+
+// UpdateVoiceHandlerWithBodyWithResponse Update a Voice Handler
+//
+// Change the endpoint for every assigned number without rotating the secret.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /voice_handlers/{id} (the `UpdateVoiceHandler` operationId).
+func (c *ClientWithResponses) UpdateVoiceHandlerWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateVoiceHandlerResponse, error) {
+	rsp, err := c.UpdateVoiceHandlerWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVoiceHandlerResponse(rsp)
+}
+
+// UpdateVoiceHandlerWithResponse Update a Voice Handler
+//
+// Change the endpoint for every assigned number without rotating the secret.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /voice_handlers/{id} (the `UpdateVoiceHandler` operationId).
+func (c *ClientWithResponses) UpdateVoiceHandlerWithResponse(ctx context.Context, id string, body UpdateVoiceHandlerJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateVoiceHandlerResponse, error) {
+	rsp, err := c.UpdateVoiceHandler(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateVoiceHandlerResponse(rsp)
+}
+
+// RotateVoiceHandlerSecretWithResponse Rotate a Voice Handler signing secret
+//
+// Replace the signing secret immediately for all numbers assigned to this handler.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /voice_handlers/{id}/rotate_secret (the `RotateVoiceHandlerSecret` operationId).
+func (c *ClientWithResponses) RotateVoiceHandlerSecretWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*RotateVoiceHandlerSecretResponse, error) {
+	rsp, err := c.RotateVoiceHandlerSecret(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRotateVoiceHandlerSecretResponse(rsp)
 }
 
 // ParseListAccountsResponse parses an HTTP response from a ListAccountsWithResponse call
@@ -16991,6 +17759,138 @@ func ParseCheckVerificationResponse(rsp *http.Response) (*CheckVerificationRespo
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateVoiceHandlerResponse parses an HTTP response from a CreateVoiceHandlerWithResponse call
+func ParseCreateVoiceHandlerResponse(rsp *http.Response) (*CreateVoiceHandlerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateVoiceHandlerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest VoiceHandler
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetVoiceHandlerResponse parses an HTTP response from a GetVoiceHandlerWithResponse call
+func ParseGetVoiceHandlerResponse(rsp *http.Response) (*GetVoiceHandlerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVoiceHandlerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceHandler
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseUpdateVoiceHandlerResponse parses an HTTP response from a UpdateVoiceHandlerWithResponse call
+func ParseUpdateVoiceHandlerResponse(rsp *http.Response) (*UpdateVoiceHandlerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateVoiceHandlerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceHandler
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
+		var dest ErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSONDefault = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRotateVoiceHandlerSecretResponse parses an HTTP response from a RotateVoiceHandlerSecretWithResponse call
+func ParseRotateVoiceHandlerSecretResponse(rsp *http.Response) (*RotateVoiceHandlerSecretResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RotateVoiceHandlerSecretResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest VoiceHandler
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && true:
 		var dest ErrorResponse
