@@ -945,6 +945,21 @@ func (e MessageFailedEventType) Valid() bool {
 	}
 }
 
+// Defines values for MessageReadEventType.
+const (
+	MessageReadEventTypeMessageRead MessageReadEventType = "message.read"
+)
+
+// Valid indicates whether the value is a known member of the MessageReadEventType enum.
+func (e MessageReadEventType) Valid() bool {
+	switch e {
+	case MessageReadEventTypeMessageRead:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for MessageReceivedEventDataAttachmentsType.
 const (
 	MessageReceivedEventDataAttachmentsTypeContact MessageReceivedEventDataAttachmentsType = "contact"
@@ -4298,6 +4313,33 @@ type MessageParams1 struct {
 	To string `json:"to"`
 }
 
+// MessageReadEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"id":"msg_01jjnn7s0zfx5tdcsxjfy93et2","read_at":"2024-10-21T23:29:42Z"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"message.read"}
+type MessageReadEvent struct {
+	// AccountId The ID of the account in which this event occurred
+	AccountId string `json:"account_id"`
+
+	// Data The data associated with the event
+	Data struct {
+		// Id The unique identifier for the message
+		Id string `json:"id"`
+
+		// ReadAt When Surge received the read receipt
+		ReadAt time.Time `json:"read_at"`
+	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
+	// Timestamp The timestamp when this event occurred, in ISO8601 format
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type The type of the event. Always `message.read` for this event.
+	Type MessageReadEventType `json:"type"`
+}
+
+// MessageReadEventType The type of the event. Always `message.read` for this event.
+type MessageReadEventType string
+
 // MessageReceivedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"attachments":[{"id":"att_01jav8z6x1j4m1b3w8v2jz7j3r","type":"image","url":"https://toretto.family/image.jpg"}],"blast_id":null,"body":"I don't have friends, I got family.","conversation":{"contact":{"first_name":"Dominic","id":"ctc_01ja88cboqffhswjx8zbak3ykk","last_name":"Toretto","phone_number":"+18015551234"},"id":"cnv_01jav8xy7fe4nsay3c9deqxge9","phone_number":{"campaign_id":"cpn_01jjnn7s0zfx5tdcsxjfy93et2","id":"pn_01jsjwe4d9fx3tpymgtg958d9w","metadata":{"location":"Downtown store"},"name":"(801) 555-6789","number":"+18015556789","type":"local"}},"created_at":"2024-10-22T23:32:49Z","failure_reason":null,"id":"msg_01jav96823f9x9054d6gyzpp16","metadata":{"order_id":"12345"},"received_at":"2024-10-22T23:32:49Z","status":"received"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"message.received"}
 type MessageReceivedEvent struct {
 	// AccountId The ID of the account in which this event occurred
@@ -5814,6 +5856,9 @@ type MessageDeliveredJSONRequestBody = MessageDeliveredEvent
 
 // MessageFailedJSONRequestBody defines body for MessageFailed for application/json ContentType.
 type MessageFailedJSONRequestBody = MessageFailedEvent
+
+// MessageReadJSONRequestBody defines body for MessageRead for application/json ContentType.
+type MessageReadJSONRequestBody = MessageReadEvent
 
 // MessageReceivedJSONRequestBody defines body for MessageReceived for application/json ContentType.
 type MessageReceivedJSONRequestBody = MessageReceivedEvent
@@ -18045,6 +18090,11 @@ type WebhookInitiatorInterface interface {
 
 	MessageFailed(ctx context.Context, targetURL string, body MessageFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MessageReadWithBody fires the messageRead webhook with any body
+	MessageReadWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	MessageRead(ctx context.Context, targetURL string, body MessageReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// MessageReceivedWithBody fires the messageReceived webhook with any body
 	MessageReceivedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -18431,6 +18481,30 @@ func (p *WebhookInitiator) MessageFailedWithBody(ctx context.Context, targetURL 
 
 func (p *WebhookInitiator) MessageFailed(ctx context.Context, targetURL string, body MessageFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMessageFailedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) MessageReadWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMessageReadWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) MessageRead(ctx context.Context, targetURL string, body MessageReadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMessageReadWebhookRequest(targetURL, body)
 	if err != nil {
 		return nil, err
 	}
@@ -19056,6 +19130,37 @@ func NewMessageFailedWebhookRequest(targetURL string, body MessageFailedJSONRequ
 
 // NewMessageFailedWebhookRequestWithBody builds a POST request for the messageFailed webhook with any body
 func NewMessageFailedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewMessageReadWebhookRequest builds a application/json POST request for the messageRead webhook
+func NewMessageReadWebhookRequest(targetURL string, body MessageReadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMessageReadWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewMessageReadWebhookRequestWithBody builds a POST request for the messageRead webhook with any body
+func NewMessageReadWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 	_ = err
 

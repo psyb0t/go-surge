@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.11.0, 2026-12-23
+
+- Breaking: added `MessageRead` and `MessageReadWithBody` to `WebhookInitiatorInterface`. Custom types or mocks that implement this interface must add the new methods. Code that only uses `WebhookInitiator` needs no change.
+- Added the `message.read` webhook event: `MessageReadEvent` with `AccountId`, `Data` (`Id`, `ReadAt`), `Id`, `Timestamp` and `Type`.
+- Added `MessageReadEventType`, the value `MessageReadEventTypeMessageRead` and its `Valid` method, and the alias `MessageReadJSONRequestBody`.
+- Added `WebhookInitiator.MessageRead` and `WebhookInitiator.MessageReadWithBody`, with the request builders `NewMessageReadWebhookRequest` and `NewMessageReadWebhookRequestWithBody`.
+
 ## v0.10.0, 2026-12-21
 
 - Breaking: added `CreateVoiceHandler`, `CreateVoiceHandlerWithBody`, `GetVoiceHandler`, `UpdateVoiceHandler`, `UpdateVoiceHandlerWithBody` and `RotateVoiceHandlerSecret` to `ClientInterface`, and the six matching `WithResponse` methods to `ClientWithResponsesInterface`. Custom types or mocks that implement these interfaces must add the new methods. Code that only uses `Client` and `ClientWithResponses` needs no change.
