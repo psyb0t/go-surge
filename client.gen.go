@@ -18,6 +18,66 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for AccountBrandVerificationFailedEventDataStatus.
+const (
+	AccountBrandVerificationFailedEventDataStatusFailed AccountBrandVerificationFailedEventDataStatus = "failed"
+)
+
+// Valid indicates whether the value is a known member of the AccountBrandVerificationFailedEventDataStatus enum.
+func (e AccountBrandVerificationFailedEventDataStatus) Valid() bool {
+	switch e {
+	case AccountBrandVerificationFailedEventDataStatusFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccountBrandVerificationFailedEventType.
+const (
+	AccountBrandVerificationFailedEventTypeAccountBrandVerificationFailed AccountBrandVerificationFailedEventType = "account.brand_verification_failed"
+)
+
+// Valid indicates whether the value is a known member of the AccountBrandVerificationFailedEventType enum.
+func (e AccountBrandVerificationFailedEventType) Valid() bool {
+	switch e {
+	case AccountBrandVerificationFailedEventTypeAccountBrandVerificationFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccountBrandVerifiedEventDataStatus.
+const (
+	AccountBrandVerifiedEventDataStatusVerified AccountBrandVerifiedEventDataStatus = "verified"
+)
+
+// Valid indicates whether the value is a known member of the AccountBrandVerifiedEventDataStatus enum.
+func (e AccountBrandVerifiedEventDataStatus) Valid() bool {
+	switch e {
+	case AccountBrandVerifiedEventDataStatusVerified:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for AccountBrandVerifiedEventType.
+const (
+	AccountBrandVerifiedEventTypeAccountBrandVerified AccountBrandVerifiedEventType = "account.brand_verified"
+)
+
+// Valid indicates whether the value is a known member of the AccountBrandVerifiedEventType enum.
+func (e AccountBrandVerifiedEventType) Valid() bool {
+	switch e {
+	case AccountBrandVerifiedEventTypeAccountBrandVerified:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for AccountStatusCapabilitiesStatus.
 const (
 	AccountStatusCapabilitiesStatusError      AccountStatusCapabilitiesStatus = "error"
@@ -2884,6 +2944,84 @@ type Account struct {
 	TimeZone *string `json:"time_zone"`
 }
 
+// AccountBrandVerificationFailedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"account_id":"acct_01japd271aeatb7txrzr2xj8sg","failures":[{"code":"invalid_mobile_number","description":"The mobile number provided is invalid."},{"code":"undeliverable_email","description":"The email address provided could not receive email."}],"status":"failed"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"account.brand_verification_failed"}
+type AccountBrandVerificationFailedEvent struct {
+	// AccountId The ID of the account in which this event occurred
+	AccountId string `json:"account_id"`
+
+	// Data The data associated with the event
+	Data struct {
+		// AccountId The ID of the account being verified.
+		AccountId string `json:"account_id"`
+
+		// Failures All reasons known when the attempt first failed. Always an empty array on success.
+		Failures []struct {
+			// Code A stable failure code.
+			Code string `json:"code"`
+
+			// Description A customer-facing explanation of the issue.
+			Description string `json:"description"`
+		} `json:"failures"`
+
+		// Status The 10DLC identity verification result.
+		Status AccountBrandVerificationFailedEventDataStatus `json:"status"`
+	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
+	// Timestamp The timestamp when this event occurred, in ISO8601 format
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type The type of the event. Always `account.brand_verification_failed` for this event.
+	Type AccountBrandVerificationFailedEventType `json:"type"`
+}
+
+// AccountBrandVerificationFailedEventDataStatus The 10DLC identity verification result.
+type AccountBrandVerificationFailedEventDataStatus string
+
+// AccountBrandVerificationFailedEventType The type of the event. Always `account.brand_verification_failed` for this event.
+type AccountBrandVerificationFailedEventType string
+
+// AccountBrandVerifiedEvent Example: {"account_id":"acct_01japd271aeatb7txrzr2xj8sg","data":{"account_id":"acct_01japd271aeatb7txrzr2xj8sg","failures":[],"status":"verified"},"id":"evt_01jav96823f9x9054d6gyzpp16","timestamp":"2024-10-21T23:29:41Z","type":"account.brand_verified"}
+type AccountBrandVerifiedEvent struct {
+	// AccountId The ID of the account in which this event occurred
+	AccountId string `json:"account_id"`
+
+	// Data The data associated with the event
+	Data struct {
+		// AccountId The ID of the account being verified.
+		AccountId string `json:"account_id"`
+
+		// Failures All reasons known when the attempt first failed. Always an empty array on success.
+		Failures []struct {
+			// Code A stable failure code.
+			Code string `json:"code"`
+
+			// Description A customer-facing explanation of the issue.
+			Description string `json:"description"`
+		} `json:"failures"`
+
+		// Status The 10DLC identity verification result.
+		Status AccountBrandVerifiedEventDataStatus `json:"status"`
+	} `json:"data"`
+
+	// Id The event ID. It matches the `webhook-id` header and stays the same across retries and replays.
+	Id string `json:"id"`
+
+	// Timestamp The timestamp when this event occurred, in ISO8601 format
+	Timestamp time.Time `json:"timestamp"`
+
+	// Type The type of the event. Always `account.brand_verified` for this event.
+	Type AccountBrandVerifiedEventType `json:"type"`
+}
+
+// AccountBrandVerifiedEventDataStatus The 10DLC identity verification result.
+type AccountBrandVerifiedEventDataStatus string
+
+// AccountBrandVerifiedEventType The type of the event. Always `account.brand_verified` for this event.
+type AccountBrandVerifiedEventType string
+
 // AccountList A paginated list of accounts
 type AccountList struct {
 	// Data The list of accounts
@@ -3055,8 +3193,13 @@ type AudienceCreateParams struct {
 
 // AvailablePhoneNumber A phone number available for purchase from Surge inventory
 //
-// Example: {"country":"US","number":"+18015551234","type":"local"}
+// Example: {"city":"Kaysville","country":"US","number":"+18012000123","region":"UT","type":"local"}
 type AvailablePhoneNumber struct {
+	// City City associated with the number's prefix, or null if unknown. A prefix can serve multiple cities.
+	//
+	// Example: Kaysville
+	City *string `json:"city"`
+
 	// Country ISO country code for the phone number
 	//
 	// Example: US
@@ -3064,8 +3207,13 @@ type AvailablePhoneNumber struct {
 
 	// Number The phone number in E.164 format
 	//
-	// Example: +18015551234
+	// Example: +18012000123
 	Number string `json:"number"`
+
+	// Region State, province, or territory code associated with the number's prefix, or null if unknown.
+	//
+	// Example: UT
+	Region *string `json:"region"`
 
 	// Type The inventory type of the available phone number. Purchased Australian mobile numbers use the local type.
 	//
@@ -3085,7 +3233,7 @@ type AvailablePhoneNumberType string
 
 // AvailablePhoneNumberList A list of phone numbers available for purchase
 //
-// Example: {"data":[{"country":"US","number":"+18015551234","type":"local"}],"pagination":{"next_cursor":null,"previous_cursor":null}}
+// Example: {"data":[{"city":"Kaysville","country":"US","number":"+18012000123","region":"UT","type":"local"}],"pagination":{"next_cursor":null,"previous_cursor":null}}
 type AvailablePhoneNumberList struct {
 	// Data The list of available phone numbers
 	Data []AvailablePhoneNumber `json:"data"`
@@ -5811,6 +5959,12 @@ type CreateVoiceHandlerJSONRequestBody = VoiceHandlerParams
 
 // UpdateVoiceHandlerJSONRequestBody defines body for UpdateVoiceHandler for application/json ContentType.
 type UpdateVoiceHandlerJSONRequestBody = VoiceHandlerUpdateParams
+
+// AccountBrandVerificationFailedJSONRequestBody defines body for AccountBrandVerificationFailed for application/json ContentType.
+type AccountBrandVerificationFailedJSONRequestBody = AccountBrandVerificationFailedEvent
+
+// AccountBrandVerifiedJSONRequestBody defines body for AccountBrandVerified for application/json ContentType.
+type AccountBrandVerifiedJSONRequestBody = AccountBrandVerifiedEvent
 
 // CallEndedJSONRequestBody defines body for CallEnded for application/json ContentType.
 type CallEndedJSONRequestBody = CallEndedEvent
@@ -18015,6 +18169,16 @@ func (p *WebhookInitiator) applyWebhookEditors(ctx context.Context, req *http.Re
 
 // WebhookInitiatorInterface is the interface specification for the webhook initiator.
 type WebhookInitiatorInterface interface {
+	// AccountBrandVerificationFailedWithBody fires the accountBrandVerificationFailed webhook with any body
+	AccountBrandVerificationFailedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AccountBrandVerificationFailed(ctx context.Context, targetURL string, body AccountBrandVerificationFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AccountBrandVerifiedWithBody fires the accountBrandVerified webhook with any body
+	AccountBrandVerifiedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AccountBrandVerified(ctx context.Context, targetURL string, body AccountBrandVerifiedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CallEndedWithBody fires the callEnded webhook with any body
 	CallEndedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -18129,6 +18293,54 @@ type WebhookInitiatorInterface interface {
 	VoicemailReceivedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	VoicemailReceived(ctx context.Context, targetURL string, body VoicemailReceivedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+func (p *WebhookInitiator) AccountBrandVerificationFailedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAccountBrandVerificationFailedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) AccountBrandVerificationFailed(ctx context.Context, targetURL string, body AccountBrandVerificationFailedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAccountBrandVerificationFailedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) AccountBrandVerifiedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAccountBrandVerifiedWebhookRequestWithBody(targetURL, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
+}
+
+func (p *WebhookInitiator) AccountBrandVerified(ctx context.Context, targetURL string, body AccountBrandVerifiedJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAccountBrandVerifiedWebhookRequest(targetURL, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := p.applyWebhookEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return p.Client.Do(req)
 }
 
 func (p *WebhookInitiator) CallEndedWithBody(ctx context.Context, targetURL string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -18681,6 +18893,68 @@ func (p *WebhookInitiator) VoicemailReceived(ctx context.Context, targetURL stri
 		return nil, err
 	}
 	return p.Client.Do(req)
+}
+
+// NewAccountBrandVerificationFailedWebhookRequest builds a application/json POST request for the accountBrandVerificationFailed webhook
+func NewAccountBrandVerificationFailedWebhookRequest(targetURL string, body AccountBrandVerificationFailedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAccountBrandVerificationFailedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewAccountBrandVerificationFailedWebhookRequestWithBody builds a POST request for the accountBrandVerificationFailed webhook with any body
+func NewAccountBrandVerificationFailedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAccountBrandVerifiedWebhookRequest builds a application/json POST request for the accountBrandVerified webhook
+func NewAccountBrandVerifiedWebhookRequest(targetURL string, body AccountBrandVerifiedJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAccountBrandVerifiedWebhookRequestWithBody(targetURL, "application/json", bodyReader)
+}
+
+// NewAccountBrandVerifiedWebhookRequestWithBody builds a POST request for the accountBrandVerified webhook with any body
+func NewAccountBrandVerifiedWebhookRequestWithBody(targetURL string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+	_ = err
+
+	reqURL, err := url.Parse(targetURL)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, reqURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
 }
 
 // NewCallEndedWebhookRequest builds a application/json POST request for the callEnded webhook

@@ -2,6 +2,16 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.0, 2026-12-24
+
+- Breaking: added `AccountBrandVerified`, `AccountBrandVerifiedWithBody`, `AccountBrandVerificationFailed` and `AccountBrandVerificationFailedWithBody` to `WebhookInitiatorInterface`. Custom types or mocks that implement this interface must add the new methods. Code that only uses `WebhookInitiator` needs no change.
+- Added the `account.brand_verified` webhook event: `AccountBrandVerifiedEvent` with `AccountId`, `Data` (`AccountId`, `Failures`, `Status`), `Id`, `Timestamp` and `Type`.
+- Added the `account.brand_verification_failed` webhook event: `AccountBrandVerificationFailedEvent` with the same fields. Each entry in `Failures` has `Code` and `Description`.
+- Added the enums `AccountBrandVerifiedEventType`, `AccountBrandVerifiedEventDataStatus` (`verified`), `AccountBrandVerificationFailedEventType` and `AccountBrandVerificationFailedEventDataStatus` (`failed`), each with a `Valid` method, and the aliases `AccountBrandVerifiedJSONRequestBody` and `AccountBrandVerificationFailedJSONRequestBody`.
+- Added `WebhookInitiator.AccountBrandVerified`, `AccountBrandVerifiedWithBody`, `AccountBrandVerificationFailed` and `AccountBrandVerificationFailedWithBody`, with the request builders `NewAccountBrandVerifiedWebhookRequest`, `NewAccountBrandVerificationFailedWebhookRequest` and their `WithBody` variants.
+- Added `AvailablePhoneNumber.City` and `AvailablePhoneNumber.Region` (`*string`, JSON `city` and `region`): the location of the number's prefix, or null if unknown. Code that builds `AvailablePhoneNumber` with unkeyed literals must add the new fields.
+- Updated the `AvailablePhoneNumber` and `AvailablePhoneNumberList` doc examples to include `city` and `region`.
+
 ## v0.11.0, 2026-12-23
 
 - Breaking: added `MessageRead` and `MessageReadWithBody` to `WebhookInitiatorInterface`. Custom types or mocks that implement this interface must add the new methods. Code that only uses `WebhookInitiator` needs no change.
